@@ -4,17 +4,20 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowUp,
+  Check,
   CheckCircle2,
   Copy,
-  Sparkles,
+  Lightbulb,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectKind } from "@/lib/catalog";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fill } from "@/lib/i18n";
 import type { AssistantTurn, Brief, ChatMessage, Stage } from "@/lib/types";
+import { LogoMark } from "@/components/site/Logo";
 import { BudgetPicker, ContactForm, SummaryCard } from "./ChatWidgets";
 import DesignGallery from "./DesignGallery";
+import type { RequestContext } from "./RequestProvider";
 
 type Widget = NonNullable<AssistantTurn["ui"]>;
 
@@ -41,19 +44,31 @@ function mergeBrief(current: Brief, patch: Brief | undefined): Brief {
   return next;
 }
 
+/** The assistant's avatar: the site's mark on the dark tile. */
+function Avatar() {
+  return (
+    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-white/12 bg-ink-950/70">
+      <LogoMark className="size-[18px]" />
+    </span>
+  );
+}
+
 export default function IntakeChat({
   kind,
+  context = {},
   onBack,
   onClose,
 }: {
   kind: ProjectKind;
+  context?: RequestContext;
   onBack: () => void;
   onClose: () => void;
 }) {
   const { locale, t } = useLocale();
 
-  const greeting =
-    kind === "website"
+  const greeting = context.project
+    ? fill(t.chat.greetingSimilar, { project: context.project })
+    : kind === "website"
       ? t.chat.greetingWebsite
       : kind === "telegram_bot"
         ? t.chat.greetingBot
@@ -62,7 +77,13 @@ export default function IntakeChat({
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     { role: "assistant", content: greeting, at: Date.now() },
   ]);
-  const [brief, setBrief] = useState<Brief>({ kind });
+  // A request started from a portfolio project carries it as the reference,
+  // so both the assistant and the final brief know what "like this" means.
+  const [brief, setBrief] = useState<Brief>(() =>
+    context.project
+      ? { kind, references: fill(t.chat.similarRef, { project: context.project }) }
+      : { kind },
+  );
   const [widget, setWidget] = useState<Widget>({});
   const [stage, setStage] = useState<Stage>("discovery");
   const [pending, setPending] = useState(false);
@@ -223,9 +244,8 @@ export default function IntakeChat({
 
   const busy = pending || submitting;
   const stageIndex = STAGE_ORDER.indexOf(stage);
-  const progress = sentRef
-    ? 100
-    : Math.max(8, (stageIndex / (STAGE_ORDER.length - 1)) * 100);
+  // Example openers, only while the visitor hasn't said anything yet.
+  const starters = !context.project && messages.length === 1 && !pending ? t.kinds[kind].starters : [];
 
   // ---- success ------------------------------------------------------------
   if (sentRef) {
@@ -281,14 +301,32 @@ export default function IntakeChat({
           )}
         </motion.button>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.36 }}
-          className="mt-6 text-xs text-haze-400"
+          className="mx-auto mt-8 max-w-sm text-left"
         >
-          {t.success.note}
-        </motion.p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-haze-400">
+            {t.success.nextTitle}
+          </p>
+          <ol className="mt-3 space-y-2.5">
+            {t.success.next.map((step, i) => (
+              <li key={step} className="flex items-center gap-3 text-[14px] text-haze-100">
+                <span
+                  className={`grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold ${
+                    i === 0
+                      ? "bg-prism-a text-ink-950"
+                      : "border border-white/15 bg-white/[.04] text-haze-300"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </motion.div>
 
         <button
           type="button"
@@ -325,26 +363,44 @@ export default function IntakeChat({
           </button>
 
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <Sparkles className="size-3.5 text-prism-a" />
-              <span className="truncate text-sm font-medium text-white">
-                {t.kinds[kind].label} {t.chat.headerSuffix}
-              </span>
-            </div>
-            <p className="truncate text-[11px] text-haze-400">
-              {t.chat.headerHint}
+            <span className="block truncate text-[15px] font-semibold tracking-tight text-white">
+              {t.kinds[kind].label} {t.chat.headerSuffix}
+            </span>
+            <p className="truncate text-[11.5px] text-haze-400">
+              {context.project ? fill(t.chat.similarRef, { project: context.project }) : t.chat.headerHint}
             </p>
           </div>
         </div>
 
-        {/* progress */}
-        <div className="mt-3 h-[3px] overflow-hidden rounded-full bg-white/8">
-          <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-prism-a via-prism-b to-prism-c"
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          />
-        </div>
+        {/* Where the conversation is: six named steps, so the visitor can see
+            how much is left rather than guessing from a bare bar. */}
+        <ol className="mt-3.5 flex gap-1.5" aria-label="Progress">
+          {t.chat.stages.map((label, i) => {
+            const done = i < stageIndex;
+            const current = i === stageIndex;
+            return (
+              <li key={label} className="min-w-0 flex-1">
+                <span className="block h-[3px] overflow-hidden rounded-full bg-white/10">
+                  <motion.span
+                    className="block h-full rounded-full bg-gradient-to-r from-prism-a to-prism-b"
+                    initial={false}
+                    animate={{ width: done ? "100%" : current ? "45%" : "0%" }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                </span>
+                <span
+                  className={`mt-1.5 hidden items-center gap-1 truncate text-[10.5px] sm:flex ${
+                    current ? "text-white" : done ? "text-haze-300" : "text-haze-400/70"
+                  }`}
+                  aria-current={current ? "step" : undefined}
+                >
+                  {done && <Check className="size-3 shrink-0 text-prism-a" strokeWidth={3} />}
+                  {label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
       {/* transcript */}
@@ -364,13 +420,14 @@ export default function IntakeChat({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className={m.role === "user" ? "flex justify-end" : "flex justify-start"}
+            className={m.role === "user" ? "flex justify-end" : "flex justify-start gap-2.5"}
           >
+            {m.role === "assistant" && <Avatar />}
             <div
               className={
                 m.role === "user"
                   ? "max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-[14px] leading-relaxed text-ink-950"
-                  : "max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-white/15 bg-white/[.11] px-4 py-2.5 text-[14px] leading-relaxed text-haze-100"
+                  : "max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-tl-md border border-white/15 bg-white/[.11] px-4 py-2.5 text-[14px] leading-relaxed text-haze-100"
               }
             >
               {m.content}
@@ -378,13 +435,52 @@ export default function IntakeChat({
           </motion.div>
         ))}
 
+        {/* Example openers: tapping one fills the box to be edited, rather than
+            sending words the visitor didn't write. */}
+        {starters.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+            className="pl-[42px]"
+          >
+            <p className="mb-2 flex items-center gap-1.5 text-[11.5px] text-haze-400">
+              <Lightbulb className="size-3.5" />
+              {t.chat.startersTitle}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {starters.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setInput(s);
+                    requestAnimationFrame(() => {
+                      const el = inputRef.current;
+                      if (!el) return;
+                      el.focus();
+                      el.setSelectionRange(s.length, s.length);
+                      el.style.height = "auto";
+                      el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+                    });
+                  }}
+                  className="rounded-full border border-white/12 bg-white/[.04] px-3 py-1.5 text-left text-[12.5px] text-haze-200 transition hover:border-prism-a/50 hover:bg-white/[.08] hover:text-white"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
         {pending && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex justify-start"
+            className="flex justify-start gap-2.5"
           >
-            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-white/15 bg-white/[.11] px-4 py-3.5">
+            <Avatar />
+            <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-white/15 bg-white/[.11] px-4 py-3.5">
               {[0, 1, 2].map((i) => (
                 <motion.span
                   key={i}
@@ -454,7 +550,7 @@ export default function IntakeChat({
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-wrap gap-1.5 pt-1"
+            className="flex flex-wrap gap-1.5 pl-[42px] pt-1"
           >
             {widget.quickReplies.map((q) => (
               <button
@@ -462,7 +558,7 @@ export default function IntakeChat({
                 type="button"
                 disabled={busy}
                 onClick={() => send(q)}
-                className="rounded-full border border-white/12 bg-white/[.04] px-3 py-1.5 text-xs text-haze-200 transition hover:border-prism-a/50 hover:bg-white/[.08] hover:text-white disabled:opacity-50"
+                className="rounded-full border border-white/12 bg-white/[.04] px-3.5 py-1.5 text-[12.5px] text-haze-200 transition hover:border-prism-a/50 hover:bg-white/[.08] hover:text-white disabled:opacity-50"
               >
                 {q}
               </button>

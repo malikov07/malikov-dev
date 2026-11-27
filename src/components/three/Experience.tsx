@@ -217,7 +217,7 @@ export default function Experience({
   onReady,
   onFail,
 }: {
-  /** False while only light chapters are on screen: nothing is drawn at all. */
+  /** False while no chapter that shows the 3D layer is on screen: nothing is drawn at all. */
   active: boolean;
   onReady: () => void;
   onFail: () => void;

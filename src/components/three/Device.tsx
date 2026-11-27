@@ -426,8 +426,8 @@ function Browser() {
  *
  * Two places it can be:
  * - the pinned hero (`[data-hero-scene]`), where scroll progress decides where
- *   it is, how big, how far apart the UI is, and finally the dive into the
- *   phone's screen;
+ *   it is, how big, how far apart the UI is, and finally how it recedes into
+ *   the aurora;
  * - any `[data-three-anchor]` box on screen (the closing call to action), where
  *   it fits itself to the box and scrolls with the page.
  * Anywhere else it is hidden and its glass pass is skipped.
@@ -518,12 +518,12 @@ export default function Device({ tier, reduced }: { tier: Tier; reduced: boolean
     focus.r = (Math.min(place.size, H * 1.2) / H) * 0.6;
     focus.amount = glow;
 
-    // The two devices drift apart a little as the UI comes apart, and during
-    // the dive the group recentres on the phone so the camera goes into it.
+    // The two devices drift apart a little as the UI comes apart; as they
+    // recede at the end they turn away, like something set down in the distance.
     const x = story.explode;
     phone.current.position.copy(PHONE_POS).add(new THREE.Vector3(-0.35 * x, -0.1 * x, 0.7 * x));
     browser.current.position.copy(BROWSER_POS).add(new THREE.Vector3(0.45 * x, 0.25 * x, -0.7 * x));
-    inner.current.position.set(-PHONE_POS.x * dive, -PHONE_POS.y * dive, 0);
+    inner.current.position.set(0, 0, 0);
 
     if (reduced) {
       inner.current.rotation.set(0.05, -0.32, 0);
@@ -531,7 +531,7 @@ export default function Device({ tier, reduced }: { tier: Tier; reduced: boolean
       // Turned slightly towards the copy, following the pointer; it turns more
       // while apart so the depth between the pieces reads.
       const base = heroMode ? -0.3 : -0.18;
-      const ry = base + input.px * 0.22 + x * 0.42 - (1 - e) * 1.1 + Math.sin(t * 0.35) * 0.06 - dive * 0.3;
+      const ry = base + input.px * 0.22 + x * 0.42 - (1 - e) * 1.1 + Math.sin(t * 0.35) * 0.06 - dive * 0.9;
       const rx = -input.py * 0.12 + 0.04 + x * 0.16;
       inner.current.rotation.y = damp(inner.current.rotation.y, ry, 4, dt);
       inner.current.rotation.x = damp(inner.current.rotation.x, rx, 4, dt);

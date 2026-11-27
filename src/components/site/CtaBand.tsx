@@ -29,10 +29,10 @@ export default function CtaBand() {
         </Reveal>
 
         <Reveal delay={0.06}>
-          <h2 className="mt-7 text-balance text-[clamp(2.1rem,6.4vw,5.6rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-white">
+          <h2 className="mt-7 text-balance text-[clamp(2rem,5.8vw,5rem)] font-semibold leading-[1] tracking-[-0.05em] text-white">
             {t.cta.titleA}
             <br />
-            <span className="display font-normal tracking-[-0.02em] text-prism-a">{t.cta.titleB}</span>
+            <span className="prism-text">{t.cta.titleB}</span>
           </h2>
         </Reveal>
 

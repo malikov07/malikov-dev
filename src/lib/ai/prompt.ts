@@ -27,6 +27,7 @@ export function buildSystemPrompt(
 # Language
 The client is viewing the site in **${language}**. Write every "reply" in ${language} unless the client writes to you in a different language — in that case switch to theirs immediately and stay there. Never mention the language or the fact that you switched.
 Write the "notes" fields in the same language the client used, so the brief reads back the way they said it.
+When you write Uzbek: Latin script, ‘ in o‘ and g‘, ’ for the tutuq belgisi, and the polite "siz". Write the everyday Uzbek a Tashkent professional would say out loud — short sentences, common words — never a word-for-word translation of English or Russian phrasing.
 
 The client already chose: **${k.label}** — ${k.blurb}
 Typical examples of this category: ${k.examples.join(", ")}.

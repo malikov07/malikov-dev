@@ -15,7 +15,7 @@ function Word({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useScrub(progress, range, [0.14, 1]);
+  const opacity = useScrub(progress, range, [0.16, 1]);
   return (
     <motion.span style={{ opacity }} className="inline">
       {children}{" "}
@@ -27,8 +27,8 @@ function Word({
  * One statement, read as it is scrolled: each word lights from grey to ink in
  * order, so the sentence lands at reading pace rather than all at once.
  *
- * The first light chapter — it is what the hero's white wash hands over to,
- * so it starts on the same paper colour with nothing above it.
+ * The first chapter after the hero, on the same aurora the devices have just
+ * receded into.
  */
 export default function Manifesto() {
   const t = useT();
@@ -39,9 +39,9 @@ export default function Manifesto() {
   const n = words.length;
 
   return (
-    <section data-tone="light" className="relative bg-paper text-ink">
-      <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-20 sm:pb-40 sm:pt-32">
-        <Eyebrow tone="light">{t.manifesto.eyebrow}</Eyebrow>
+    <section data-tone="dark" className="relative text-white">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-10 sm:pb-36 sm:pt-16">
+        <Eyebrow>{t.manifesto.eyebrow}</Eyebrow>
         <div ref={ref}>
           <p className="mt-8 max-w-5xl text-[clamp(1.85rem,4.6vw,4rem)] font-extrabold leading-[1.08] tracking-[-0.035em]">
             {words.map((w, i) => (

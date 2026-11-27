@@ -55,6 +55,7 @@ type Row = {
   adminNotes: string | null;
   decidedAt: Date | null;
   transcript: string;
+  locale: string | null;
   createdAt: Date;
   updatedAt: Date;
   events: {
@@ -97,6 +98,7 @@ export function toAdminProject(row: Row): AdminProject {
     adminNotes: row.adminNotes,
     decidedAt: row.decidedAt?.toISOString() ?? null,
     transcript: parseTranscript(row.transcript),
+    locale: row.locale,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
     events: row.events.map((e) => ({

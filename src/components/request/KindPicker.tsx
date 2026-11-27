@@ -13,6 +13,14 @@ const ICONS: Record<ProjectKind, LucideIcon> = {
   mobile_app: Smartphone,
 };
 
+/** The same colours the Services tiles use for each kind. */
+const ICON_TILE: Record<ProjectKind, string> = {
+  website: "bg-tile-blue text-white",
+  telegram_bot: "bg-tile-sky text-white",
+  other: "bg-tile-sun text-ink-950",
+  mobile_app: "bg-white/[.07] text-haze-300 border border-white/12",
+};
+
 const GLOW: Record<ProjectKind, string> = {
   website: "from-prism-a/25",
   telegram_bot: "from-sky-400/25",
@@ -34,7 +42,7 @@ export default function KindPicker({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        <h2 className="text-balance text-2xl font-medium tracking-tight text-white sm:text-3xl">
+        <h2 className="text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">
           {t.kinds.heading}
         </h2>
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-haze-300">
@@ -77,13 +85,15 @@ export default function KindPicker({
                   chips wrapping one per row. */}
               <span className="relative block">
                 <span className="flex items-start gap-3.5">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/12 bg-white/[.07] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18)]">
+                  <span
+                    className={`grid size-11 shrink-0 place-items-center rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_10px_24px_-12px_rgba(0,0,0,.8)] ${ICON_TILE[k.id]}`}
+                  >
                     <Icon className="size-5" strokeWidth={1.6} />
                   </span>
 
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium tracking-tight text-white">
+                      <span className="font-semibold tracking-tight text-white">
                         {copy.label}
                       </span>
                       {disabled && (

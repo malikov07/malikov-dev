@@ -1,23 +1,27 @@
 import type { Dictionary } from "./en";
 
 /**
- * Uzbek (Latin script). Uses the modern orthography with the ‘ modifier on
- * o‘ and g‘. Addresses the client with the polite plural ("siz").
+ * Uzbek (Latin script), modern orthography: ‘ (U+2018) in o‘ and g‘, ’ (U+2019)
+ * for the tutuq belgisi. Addresses the client as "siz".
+ *
+ * Written as Uzbek first, not translated from the English line by line: short
+ * sentences, everyday words ("hamyonbop", "bemalol", "puxta"), and no calques
+ * like "bir daraja" or "tirik odamdan tirik javob".
  */
 export const uz: Dictionary = {
   meta: {
-    title: "IT-Network — saytlar va Telegram botlar, sifatli qilingan",
+    title: "IT-Network — sayt va Telegram botlar, puxta va hamyonbop",
     description:
-      "Buyurtma asosida saytlar, Telegram botlar va avtomatlashtirish. G‘oyangizni AI yordamchiga ayting, bir necha daqiqada reja oling va tayyor loyihani ko‘rganingizdan keyingina to‘lang.",
+      "Buyurtma asosida saytlar, Telegram botlar va avtomatlashtirish. G‘oyangizni yordamchiga yozing, bir kun ichida aniq narxni biling va tayyor loyihani ko‘rgandan keyin to‘lang.",
     ogDescription:
-      "G‘oyangizni ayting, bir necha daqiqada reja oling, natijani ko‘rgach to‘lang.",
+      "G‘oyangizni yozing, bir kun ichida narxni biling, tayyor loyihani ko‘rib to‘lang.",
   },
 
   nav: {
     services: "Xizmatlar",
-    work: "Nima qilaman",
+    projects: "Loyihalar",
     styles: "Uslublar",
-    process: "Qanday ishlaydi",
+    process: "Ish tartibi",
     faq: "Savollar",
     request: "Buyurtma berish",
     openMenu: "Menyuni ochish",
@@ -27,33 +31,33 @@ export const uz: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Yangi loyihalar qabul qilinmoqda",
-    titleLine1: "Sayt, Telegram bot yoki IT loyiha kerakmi?",
+    eyebrow: "Yangi buyurtmalar qabul qilinmoqda",
+    titleLine1: "Sayt va Telegram botlar —",
     titleBuilt: "sifatli va",
-    titleProperly: "arzon",
-    lead: "Nima kerakligini o‘z so‘zlaringiz bilan ayting — texnik bilim shart emas. Bir necha daqiqada aniq reja olasiz va faqat loyiha tayyor bo‘lib, ishlayotganini ko‘rganingizdan keyin to‘laysiz.",
+    titleProperly: "hamyonbop.",
+    lead: "G‘oyangizni oddiy so‘zlar bilan yozing — texnik bilim kerak emas. Bir kun ichida aniq reja va narxni bilasiz.",
     ctaPrimary: "Buyurtma berish",
-    ctaSecondary: "Ishlarni ko‘rish",
-    promiseA: "To‘lov topshirilgandan keyin",
+    ctaSecondary: "Loyihalarni ko‘rish",
+    promiseA: "To‘lov — ish tugagach",
     promiseB: "Bir kun ichida javob",
-    promiseC: "Narx oldindan aniq",
-    scrollDown: "Pastga aylantirish",
+    promiseC: "Narx oldindan kelishiladi",
+    scrollDown: "Pastga",
   },
 
   /** The pinned hero's three scenes, shown while the 3D UI comes apart and back together. */
   dive: {
-    hint: "Qanday ishlashini ko‘rish uchun pastga suring",
+    hint: "Qanday ishlashini ko‘rish uchun pastga aylantiring",
     scenes: [
-      { label: "01 — G‘oya", text: "Siz aytib berasiz." },
-      { label: "02 — Yaratish", text: "Men yarataman." },
-      { label: "03 — Natija", text: "Siz ishlayotganini ko‘rasiz. Keyin to‘laysiz." },
+      { label: "01 — G‘oya", text: "Siz aytasiz." },
+      { label: "02 — Ish", text: "Men qilaman." },
+      { label: "03 — Natija", text: "Ishlayotganini ko‘rasiz, keyin to‘laysiz." },
     ],
   },
 
   /** The statement that is read word by word as it scrolls into view. */
   manifesto: {
-    eyebrow: "Nega bu ishlaydi",
-    text: "Biror narsa yaratish uchun dasturchi tilida gapirish shart emas. G‘oyangizni do‘stingizga tushuntirgandek aytib bering. Men uni rejaga, aniq narxga va ishlaydigan mahsulotga aylantiraman — siz esa faqat hammasi ishlayotganini ko‘rganingizdan keyin to‘laysiz.",
+    eyebrow: "Nega oson",
+    text: "Dasturchilar tilini bilishingiz shart emas. G‘oyangizni do‘stingizga gapirib bergandek tushuntiring — men uni aniq reja, kelishilgan narx va odamlar foydalanadigan tayyor mahsulotga aylantiraman.",
   },
 
   /** Words on the moving band under the hero. Short: each is set very large. */
@@ -61,259 +65,276 @@ export const uz: Dictionary = {
     "Saytlar",
     "Telegram botlar",
     "Internet do‘konlar",
-    "Mini Apps",
-    "Onlayn yozilish",
-    "Boshqaruv panellari",
+    "Mini App",
+    "Onlayn navbat",
+    "Admin panellar",
     "Avtomatlashtirish",
     "Integratsiyalar",
   ],
 
   services: {
-    eyebrow: "Nima bilan shug‘ullanaman",
-    title: "Uch yo‘nalish,",
-    accent: "bitta daraja.",
-    lead: "Qaysi biri kerak bo‘lmasin, tartib bir xil: siz aytasiz, men rejalashtiraman, siz tasdiqlaysiz — va pul to‘lashdan oldin ishlayotgan loyihani ko‘rasiz.",
+    eyebrow: "Xizmatlar",
+    title: "Uch yo‘nalish —",
+    accent: "bir xil sifat.",
+    lead: "Qaysi biri kerak bo‘lsa ham, tartib bir xil: siz aytasiz, men reja tuzaman, siz tasdiqlaysiz va ish boshlanadi.",
     start: "Buyurtma berish",
     website: {
       title: "Saytlar",
-      body: "Tez va chiroyli saytlar — telefonda tuzuk ishlaydi va ko'proq mijoz olib keladi.",
+      body: "Tez ochiladigan, telefonda qulay va mijoz olib keladigan saytlar.",
       points: [
-        "Lending va portfolio",
-        "To‘lovli onlayn do‘konlar",
-        "Yozilish va ariza shakllari",
+        "Lending va portfolio saytlar",
+        "Onlayn to‘lovli internet do‘konlar",
+        "Navbatga yozilish va ariza shakllari",
         "O‘zingiz boshqaradigan admin panel",
       ],
     },
     bot: {
       title: "Telegram botlar",
-      body: "Biznesingiz Telegram ichida — siz uxlaganda ham buyurtma oladi va mijozlarga javob beradi.",
+      body: "Biznesingiz Telegram ichida: siz dam olayotganda ham buyurtma qabul qiladi va mijozlarga javob beradi.",
       points: [
         "Do‘kon va buyurtma botlari",
-        "Yozilish va eslatmalar",
-        "Chat ichida to‘lov",
+        "Navbatga yozish va eslatmalar",
+        "Chatning o‘zida to‘lov",
         "To‘liq interfeysli Mini App",
       ],
     },
     other: {
-      title: "Qolgan hammasi",
-      body: "Noqulay ishlar: zerikarli jarayonlarni avtomatlashtirish, xizmatlarni bog‘lash yoki to‘xtab qolgan loyihani qutqarish.",
+      title: "Boshqa ishlar",
+      body: "Takrorlanadigan ishlarni avtomatlashtirish, xizmatlarni bir-biriga ulash yoki chala qolgan loyihani oxiriga yetkazish.",
       points: [
         "Avtomatlashtirish skriptlari",
-        "Xizmatlarni o‘zaro bog‘lash",
-        "Ma’lumot yig‘ish va tozalash",
-        "Mavjud ishni tuzatish yoki yakunlash",
+        "Xizmatlarni o‘zaro ulash (API)",
+        "Ma’lumot yig‘ish va saralash",
+        "Mavjud loyihani tuzatish yoki tugatish",
       ],
     },
   },
 
-  showcase: {
-    eyebrow: "Namunalar",
-    title: "Men nima qilaman",
-    accent: "va ular qanchalik foydali.",
-    lead: "Hech qancha. G‘oyangizga yaqinini tanlang va buyurtma bering — yordamchi bir necha daqiqada siz bilan tafsilotlarni aniqlaydi.",
-    requestAria: "Shunga o‘xshash loyihaga buyurtma berish: {title}",
-    items: {
-      landing: {
-        title: "Sotadigan lendinglar",
-        body: "Bitta harakat atrofida qurilgan bir sahifa — qo‘ng‘iroq, buyurtma yoki yozilish. Tez yuklanadi, telefonda aniq ko‘rinadi.",
-        tags: ["Lending", "Portfolio", "Ishga tushirish"],
-      },
-      shopBot: {
-        title: "Buyurtma oladigan botlar",
-        body: "Mijoz Telegramdan chiqmasdan ko‘radi, buyurtma beradi va to‘laydi. Har bir buyurtma sizga chatga tushadi.",
-        tags: ["Katalog", "To‘lov", "Buyurtmalar"],
-      },
-      store: {
-        title: "Onlayn do‘konlar",
-        body: "Haqiqiy do‘kon: mahsulotlar, savat, karta orqali to‘lov va qoldiqni o‘zingiz boshqaradigan joy.",
-        tags: ["Savat", "To‘lov", "Admin"],
-      },
-      booking: {
-        title: "Yozilish va band qilish",
-        body: "Mijoz vaqt tanlaydi, sizga xabar keladi, hech kim ikki marta yozilmaydi. Salon, klinika va studiyalar uchun.",
-        tags: ["Kalendar", "Eslatmalar", "Kelmaganlar"],
-      },
-      dashboard: {
-        title: "Dashboard va admin panellar",
-        body: "Biznesingizda nima bo‘layotganini bir qarashda ko‘ring va dasturchiga qo‘ng‘iroq qilmasdan o‘zgartiring.",
-        tags: ["Hisobotlar", "Rollar", "Yuklab olish"],
-      },
-      automation: {
-        title: "Avtomatlashtirish va integratsiya",
-        body: "Zerikarli ish o‘zi bajarilsin — ma’lumot ko‘chadi, hisobot yig‘iladi, bildirishnoma keladi.",
-        tags: ["Skriptlar", "API", "Parsing"],
-      },
+  work: {
+    eyebrow: "Loyihalar",
+    title: "Haqiqiy loyihalar —",
+    accent: "hozir ishlab turibdi.",
+    lead: "Bu chizilgan namunalar emas, balki haqiqiy mijozlar va foydalanuvchilar uchun qilingan sayt va botlar. Istalganini ochib, nima qilishini ko‘ring.",
+    open: "Batafsil",
+    allTitle: "Hammasini ko‘rish",
+    allBody: "{count} ta loyiha — saytlar, Telegram botlar va boshqalar, skrinshot va tafsilotlari bilan.",
+    all: "Barcha loyihalar",
+  },
+
+  projects: {
+    metaTitle: "Loyihalar",
+    metaDescription:
+      "IT-Network qilgan saytlar, Telegram botlar va boshqa loyihalar — har birining skrinshotlari va nima qilishi haqida.",
+    eyebrow: "Portfolio",
+    title: "Qilingan",
+    accent: "loyihalar.",
+    lead: "Saytlar, Telegram botlar va boshqa ishlar — har biri haqiqiy foydalanuvchilar uchun qilingan. Loyihani ochib, nima qilishini va undagi mening ishimni ko‘ring.",
+    filterAll: "Hammasi",
+    filters: {
+      website: "Saytlar",
+      telegram_bot: "Telegram botlar",
+      other: "Boshqa",
     },
-    bandTitle: "G‘oyangizni topmadingizmi?",
-    bandBody:
-      "Bu normal — ko‘p loyihalar aralash bo‘ladi. O‘zingiznikini oddiy so‘zlar bilan ayting, yordamchi uni tuzuk texnik topshiriqqa aylantiradi.",
-    bandNote: "Ikki daqiqacha vaqt oladi · Tayyor bo‘lmaguncha to‘lov yo‘q",
+    open: "Ko‘rish",
+    about: "Loyiha haqida",
+    features: "Nima qila oladi",
+    role: "Mening ishim",
+    stack: "Texnologiyalar",
+    year: "Yil",
+    type: "Turi",
+    links: "Havolalar",
+    screens: "Ekranlar",
+    similar: "Shunga o‘xshashini buyurtma qilish",
+    back: "Barcha loyihalar",
+    next: "Keyingi loyiha",
+    ctaTitle: "Sizga ham shunday loyiha kerakmi?",
+    ctaBody: "G‘oyangizni yozing — bir kun ichida narx va muddat bilan javob beraman.",
+    cta: "Buyurtma berish",
   },
 
   styles: {
-    eyebrow: "O‘nta yo‘nalish",
+    eyebrow: "10 ta uslub",
     title: "Ko‘rinishini tanlang.",
-    accent: "Dizayn atamalarini bilish shart emas.",
-    lead: "Chatda ularni haqiqiy namuna sifatida ko‘rasiz va yoqqanini ko‘rsatasiz. Ishonchingiz komil emasmi? Shunday deng — biznesingizga mosini o‘zim tanlayman.",
-    note: "Aylantirish uchun torting · Boshlash uchun uslubni bosing",
-    noteTouch: "Ko‘rish uchun suring · Boshlash uchun uslubni bosing",
-    requestAria: "{label} uslubida buyurtma berish",
+    accent: "Dizayn atamalari shart emas.",
+    lead: "Suhbat davomida uslublarni jonli namunada ko‘rasiz va yoqqanini tanlaysiz. Ikkilansangiz, shuni ayting — biznesingizga mosini o‘zim tanlab beraman.",
+    note: "Aylantirish uchun suring · Uslubni bosib, buyurtmani boshlang",
+    noteTouch: "Ko‘rish uchun suring · Uslubni bosib, buyurtmani boshlang",
+    requestAria: "«{label}» uslubida buyurtma berish",
   },
 
   process: {
-    eyebrow: "Qanday ishlaydi",
-    title: "To‘rt qadam va",
-    accent: "to‘lov eng oxirida.",
-    lead: "Tartib muhim. Bir tiyin sarflashdan oldin ishlayotgan loyihani ko‘rasiz — demak, xato ketish xavfi sizda emas, menda.",
+    eyebrow: "Ish tartibi",
+    title: "To‘rt qadam,",
+    accent: "to‘lov — eng oxirida.",
+    lead: "Avval tayyor loyihani ko‘rasiz, keyin to‘laysiz. Shuning uchun xavf sizda emas, menda.",
     steps: [
       {
-        title: "Nima kerakligini ayting",
-        body: "Chatni oching va g‘oyangizni xohlagancha tasvirlang. Yordamchi bir nechta oddiy savol beradi, dizayn variantlarini ko‘rsatadi va topshiriqni o‘zi yozadi.",
+        title: "G‘oyangizni ayting",
+        body: "Chatni oching va nima kerakligini o‘zingizga qulay tarzda yozing. Yordamchi bir nechta oddiy savol beradi, dizayn variantlarini ko‘rsatadi va texnik topshiriqni o‘zi tuzadi.",
         meta: "Taxminan 2 daqiqa",
       },
       {
-        title: "Men ko‘rib chiqib javob beraman",
-        body: "Topshiriqni diqqat bilan o‘qib, aniq narx va real muddat bilan qaytaman. Agar buni yaxshi bajara olmasam, pulingizni olgandan ko‘ra shuni aytaman.",
+        title: "Narx va muddatni aytaman",
+        body: "Topshiriqni diqqat bilan o‘qib, aniq narx va real muddat bilan qaytaman. Agar bu ishni yaxshi qila olmasam, buni ochiq aytaman.",
         meta: "Odatda bir kun ichida",
       },
       {
-        title: "Men qilaman",
-        body: "Ish borishidan xabardor bo‘lasiz va o‘zgartirish so‘rashingiz mumkin — faqat oxirida, tuzatish qimmatga tushganda emas.",
+        title: "Ishni bajaraman",
+        body: "Jarayon davomida natijani ko‘rib borasiz va o‘zgartirish so‘rashingiz mumkin — oxirigacha kutib o‘tirmasdan.",
         meta: "Muddat oldindan kelishiladi",
       },
       {
         title: "Ko‘rasiz, keyin to‘laysiz",
-        body: "Tayyor loyiha ochiladi, uni yaxshilab sinab ko‘rasiz. Pul faqat oldingizdagi natija sizga ma’qul bo‘lgandan keyin o‘tadi.",
-        meta: "Siz uchun xavf yo‘q",
+        body: "Tayyor loyihani bemalol sinab ko‘rasiz. Hammasi sizga ma’qul bo‘lgandagina to‘lov qilasiz.",
+        meta: "Siz uchun xavfsiz",
       },
     ],
   },
 
   faq: {
     eyebrow: "Savollar",
-    title: "Odamlar ko'p",
-    accent: "so‘raydigan narsalar.",
+    title: "Ko‘p beriladigan",
+    accent: "savollar.",
     items: [
       {
-        q: "Rostdan ham faqat oxirida to‘laymanmi?",
-        a: "Ha. Pul o‘tkazishdan oldin tayyor loyiha ishlayotganini ko‘rasiz. Katta loyihalarni bosqichlarga bo‘lish mumkin — har bir bosqichni ham avval ishlayotgan holda ko‘rasiz, keyin to‘laysiz.",
+        q: "Rostdan ham oxirida to‘laymanmi?",
+        a: "Ha. Pul to‘lashdan oldin tayyor loyiha ishlayotganini o‘z ko‘zingiz bilan ko‘rasiz. Katta loyihalarni bosqichlarga bo‘lamiz — har bir bosqich ham shu tartibda.",
       },
       {
         q: "Natija yoqmasa-chi?",
-        a: "Demak, u hali tayyor emas. Ish davomidagi o‘zgartirishlar vazifaning bir qismi, qo‘shimcha to‘lov emas. Agar bu kelishganimiz emas bo‘lsa va men tuzata olmasam, siz to‘lamaysiz.",
+        a: "Demak, ish hali tugamagan. Jarayondagi o‘zgartirishlar narxga kiradi. Agar natija kelishganimizdek bo‘lmasa va men uni tuzata olmasam, siz to‘lamaysiz.",
       },
       {
         q: "Loyiha qancha turadi?",
-        a: "Bu butunlay nima qilishiga bog‘liq. Oddiy lending va to‘liq onlayn do‘kon — juda boshqa ishlar. Buyurtma qoldiring, ish boshlanishidan oldin aniq narx olasiz — soatbay kutilmagan hisoblarsiz.",
+        a: "Nima qilishiga bog‘liq: oddiy lending bilan to‘liq internet do‘kon — butunlay boshqa ishlar. Buyurtma qoldiring — ish boshlanishidan oldin aniq narxni bilasiz va keyin u o‘zgarmaydi.",
       },
       {
-        q: "Men texnikadan hech narsa tushunmayman. Muammomi?",
-        a: "Umuman yo‘q — yordamchi aynan shuning uchun qilingan. Xohlaganingizni do‘stingizga tushuntirgandek ayting. U texnik savol bermaydi, dizayn haqida esa atama o‘rniga rasm ko‘rsatadi.",
+        q: "Texnikani umuman tushunmayman. Bu muammo emasmi?",
+        a: "Yo‘q. Yordamchi aynan shunday mijozlar uchun qilingan. Nima xohlayotganingizni oddiy so‘zlar bilan ayting — u texnik savol bermaydi, dizaynni esa rasmlar bilan ko‘rsatadi.",
       },
       {
         q: "Tayyor loyiha kimniki bo‘ladi?",
-        a: "Sizniki. Kod, dizayn va akkauntlar sizga tegishli, oxirida topshiriladi. Ishlashda davom etishi uchun menga bog‘lanib qolmaysiz.",
+        a: "Sizniki. Kod, dizayn va barcha akkauntlar ish oxirida sizga topshiriladi. Loyiha ishlashi uchun menga bog‘lanib qolmaysiz.",
       },
       {
-        q: "Mavjud narsani tuzatish yoki yakunlash mumkinmi?",
-        a: "Ko‘pincha ha. Buyurtma boshlaganda «Boshqa narsa»ni tanlang va nima borligini hamda nimasi noto‘g‘riligini ayting. Agar to'g'irlab bo‘lmasa, ochiq aytaman.",
+        q: "Mavjud loyihani tuzatib yoki tugatib berasizmi?",
+        a: "Ko‘pincha ha. Buyurtmada «Boshqa ish»ni tanlang va nima borligini, nimasi ishlamayotganini yozing. Tuzatib bo‘lmaydigan bo‘lsa, ochiq aytaman.",
       },
       {
-        q: "Nega mobil ilovalar yopiq?",
-        a: "Chunki to‘rt ishni yomon qilgandan ko‘ra uch ishni yaxshi qilganim ma’qul. Mobil ilovalar xuddi shu darajada ushlay oladigan bo‘lganimda ochiladi — tez orada.",
+        q: "Nega mobil ilovalar hozircha yopiq?",
+        a: "To‘rtta ishni o‘rtacha qilgandan ko‘ra, uchtasini yaxshi qilgan afzal. Mobil ilovalarni ham shu darajada qila oladigan bo‘lganimda ochaman.",
       },
     ],
   },
 
   cta: {
-    eyebrow: "Tayyor bo‘lganingizda",
+    eyebrow: "Boshlashga tayyormisiz?",
     titleA: "G‘oyangizni ayting.",
     titleB: "To‘lashdan oldin ko‘ring.",
-    lead: "Ikki daqiqalik savollar, hech qanday majburiyatsiz va bir kun ichida tirik odamdan tirik javob.",
+    lead: "Ikki daqiqalik savol-javob, hech qanday majburiyat yo‘q. Bir kun ichida o‘zim javob beraman.",
     button: "Buyurtma berish",
   },
 
   footer: {
-    blurb:
-      "Saytlar, Telegram botlar va avtomatlashtirish — to‘lashga arziydigan darajada, ishlayotganini ko‘rganingizdan keyin.",
+    blurb: "Saytlar, Telegram botlar va avtomatlashtirish — puxta qilingan, o‘z vaqtida topshirilgan.",
     explore: "Bo‘limlar",
     rights: "Barcha huquqlar himoyalangan.",
     admin: "Admin",
   },
 
   kinds: {
-    heading: "Nima quramiz?",
-    lead: "Toifani tanlang, men bir nechta tezkor savol beraman — texnik bilim shart emas. Ikki daqiqacha vaqt oladi.",
-    footnote: "Siz faqat loyiha tayyor bo‘lib, ishlayotganini ko‘rganingizdan keyin to‘laysiz.",
+    heading: "Nima qilamiz?",
+    lead: "Turini tanlang — keyin bir nechta oddiy savol beraman. Texnik bilim kerak emas, taxminan ikki daqiqa vaqt oladi.",
+    footnote: "Buyurtma qoldirish bepul va sizni hech narsaga majburlamaydi.",
     soon: "Tez orada",
     website: {
       label: "Sayt",
-      tagline: "Lending, do‘kon, dashboard",
+      tagline: "Lending, do‘kon, kabinet",
       blurb:
-        "Brauzerda ochiladigan sayt — bir sahifalikdan tortib to‘lov va admin paneli bo‘lgan to‘liq do‘kongacha.",
-      examples: ["Lending", "Onlayn do‘kon", "Portfolio"],
+        "Brauzerda ochiladigan sayt: bir sahifali lendingdan to to‘lov va admin paneli bor internet do‘kongacha.",
+      examples: ["Lending", "Internet do‘kon", "Portfolio"],
+      starters: [
+        "Restoranim uchun menyu va stol band qilish sayti",
+        "Do‘konim uchun mahsulotlar katalogi",
+        "O‘zim haqimda portfolio sayt",
+      ],
     },
     telegram_bot: {
       label: "Telegram bot",
-      tagline: "Do‘kon, yozilish, avtomatlashtirish",
+      tagline: "Do‘kon, navbat, avtomatlashtirish",
       blurb:
-        "Mijozlaringiz Telegram ichida gaplashadigan bot. Buyurtma oladi, savollarga javob beradi, to‘lov yig‘adi, sizga xabar beradi.",
-      examples: ["Do‘kon bot", "Yozilish bot", "Yordam bot"],
+        "Mijozlaringiz Telegramda yozishadigan bot: buyurtma oladi, savollarga javob beradi, to‘lov qabul qiladi va sizga xabar beradi.",
+      examples: ["Do‘kon bot", "Navbat bot", "Yordam bot"],
+      starters: [
+        "Kiyim do‘konim uchun buyurtma boti",
+        "Sartaroshxonaga navbatga yozish boti",
+        "Kanalimga obunani tekshiradigan bot",
+      ],
     },
     other: {
-      label: "Boshqa narsa",
-      tagline: "Skript, integratsiya, manba kodi",
+      label: "Boshqa ish",
+      tagline: "Skript, integratsiya, tuzatish",
       blurb:
-        "Avtomatlashtirish skriptlari, API integratsiyalari, parserlar, mavjud loyihani tuzatish yoki yakunlash, yoki davom ettirsa bo‘ladigan manba kodi.",
+        "Avtomatlashtirish skriptlari, API integratsiyalar, ma’lumot yig‘ish, chala qolgan loyihani tugatish yoki tuzatish.",
       examples: ["Avtomatlashtirish", "Integratsiya", "Parser"],
+      starters: [
+        "Excel hisobotlarni avtomatik tayyorlash",
+        "Saytimni Telegram bilan ulash",
+        "Ishlamay qolgan loyihamni tuzatish",
+      ],
     },
     mobile_app: {
       label: "Mobil ilova",
       tagline: "iOS va Android",
-      blurb:
-        "Native va krossplatforma mobil ilovalar. Hozircha buyurtma qabul qilinmaydi — tez orada ochiladi.",
-      examples: ["iOS", "Android", "React Native"],
+      blurb: "iOS va Android uchun ilovalar. Hozircha buyurtma qabul qilinmaydi — tez orada ochiladi.",
+      examples: ["iOS", "Android", "Flutter"],
+      starters: [],
     },
   },
 
   chat: {
     headerSuffix: "buyurtmasi",
-    headerHint: "O‘z so‘zlaringiz bilan javob bering — qolganini men hal qilaman.",
-    back: "Toifalarga qaytish",
+    headerHint: "O‘z so‘zlaringiz bilan javob bering — qolganini o‘zim tartibga solaman.",
+    back: "Turlarga qaytish",
     placeholder: "Javobingizni yozing…",
     send: "Yuborish",
-    privacy: "Ma’lumotlaringiz faqat shu buyurtmaga javob berish uchun ishlatiladi.",
+    privacy: "Ma’lumotlaringiz faqat shu buyurtma bo‘yicha bog‘lanish uchun ishlatiladi.",
     greetingWebsite:
-      "Assalomu alaykum! Ish boshlanishidan oldin hech narsa yo‘qolmasligi uchun sizga aynan nima kerakligini aniqlab olaman.\n\nXo‘sh — qanday sayt o‘ylagansiz? O‘z so‘zlaringiz bilan, qanchalik batafsil bo‘lsa ham ayting.",
+      "Assalomu alaykum! Keling, sizga qanday sayt kerakligini aniqlab olamiz.\n\nNimani o‘ylab yuribsiz? O‘zingizga qulay tarzda, bilganingizcha yozing.",
     greetingBot:
-      "Assalomu alaykum! Botingiz nima qilishi kerakligini aniqlab olaylik.\n\nO‘z so‘zlaringiz bilan ayting — u siz yoki mijozlaringiz uchun nima qilsin? Texnik bo‘lishi shart emas.",
+      "Assalomu alaykum! Keling, botingiz nima qilishi kerakligini aniqlab olamiz.\n\nBot siz yoki mijozlaringiz uchun nima qilsin? Oddiy so‘zlar bilan yozavering.",
     greetingOther:
-      "Assalomu alaykum! Nima qilish kerakligini ayting.\n\nBu skript, integratsiya, buzilgan narsani tuzatish yoki boshqa birov boshlagan loyihani yakunlash bo‘lishi mumkin. O‘zingizga qulay tarzda tasvirlang.",
-    errorGeneric: "Nimadir xato ketdi.",
-    errorSend: "Buyurtmani yuborib bo‘lmadi.",
+      "Assalomu alaykum! Nima qilish kerakligini yozing.\n\nBu skript, integratsiya, ishlamay qolgan narsani tuzatish yoki boshqa birov boshlagan loyihani tugatish bo‘lishi mumkin.",
+    greetingSimilar:
+      "Assalomu alaykum! «{project}»ga o‘xshash loyiha kerak ekan — zo‘r.\n\nSizning loyihangiz nima qilishi kerak va kimlar uchun? O‘zingizga qulay tarzda yozing.",
+    similarRef: "Portfoliodagi «{project}» loyihasiga o‘xshash",
+    startersTitle: "Yoki misoldan boshlang:",
+    stages: ["G‘oya", "Dizayn", "Tafsilotlar", "Aloqa", "Byudjet", "Tasdiq"],
+    errorGeneric: "Nimadir xato ketdi. Qaytadan urinib ko‘ring.",
+    errorSend: "Buyurtmani yuborib bo‘lmadi. Qaytadan urinib ko‘ring.",
   },
 
   design: {
     notSure: "Bilmadim — o‘zingiz tanlang",
-    notSureEcho: "Ishonchim komil emas — mosini o‘zingiz tanlang",
-    pickEcho: "Menga {label} uslubi yoqdi.",
+    notSureEcho: "Aniq bilmayman — mosini o‘zingiz tanlang",
+    pickEcho: "Menga «{label}» uslubi yoqdi.",
   },
 
   contact: {
     name: "Ismingiz",
-    namePlaceholder: "masalan, Bekzod",
-    nameError: "Iltimos, ismingizni yozing.",
-    method: "Siz bilan qanday bog‘lansam qulay",
+    namePlaceholder: "Masalan, Bekzod",
+    nameError: "Ismingizni yozing.",
+    method: "Qanday bog‘lanay?",
     telegram: "Telegram",
     phone: "Telefon",
     email: "Email",
-    valueError: "Iltimos, {method} ma’lumotini yozing.",
-    when: "Qachon gaplashishga qulay?",
-    slots: ["Istalgan vaqt", "Ertalab", "Kunduzi", "Kechqurun", "Dam olish kunlari"],
-    exactPlaceholder: "Aniqroq bo‘lsinmi? Masalan, ish kunlari 18:00 dan keyin (ixtiyoriy)",
+    valueError: "{method} ma’lumotini yozing.",
+    when: "Qachon gaplashish qulay?",
+    slots: ["Istalgan vaqt", "Ertalab", "Tushdan keyin", "Kechqurun", "Dam olish kunlari"],
+    exactPlaceholder: "Aniqroq vaqt (ixtiyoriy): masalan, ish kunlari 18:00 dan keyin",
     continue: "Davom etish",
-    echo: "Mening ismim {name}. Bog‘lanish: {method} — {value}. {availability} bo‘shman.",
-    anytime: "istalgan vaqtda",
+    echo: "Ismim {name}. Bog‘lanish uchun: {method} — {value}. Gaplashish uchun qulay vaqt: {availability}.",
+    anytime: "istalgan vaqt",
   },
 
   budget: {
@@ -321,38 +342,43 @@ export const uz: Dictionary = {
     customPlaceholder: "Yoki o‘z summangizni yozing…",
     send: "Yuborish",
     dontKnow: "Bilmayman — o‘zingiz ayting",
-    dontKnowEcho: "Rostini aytsam, bu qancha turishini tasavvur qilmayman.",
-    dontKnowNote: "Mijoz hali aniq bilmaydi",
+    dontKnowEcho: "Rostini aytsam, bu qancha turishini bilmayman.",
+    dontKnowNote: "Mijoz hali bilmaydi",
     bandEcho: "Byudjetim taxminan {band}.",
   },
 
   summary: {
-    heading: "Sizning topshirig‘ingiz",
+    heading: "Topshiriq",
     project: "Loyiha",
     about: "Tavsif",
     features: "Imkoniyatlar",
-    scope: "Hajmi",
+    scope: "Tarkibi",
     style: "Uslub",
     audience: "Kim uchun",
     languages: "Tillar",
     timing: "Muddat",
-    likes: "Yoqadi",
+    likes: "Namuna",
     contact: "Aloqa",
-    free: "Bo‘sh",
+    free: "Qulay vaqt",
     budget: "Byudjet",
-    budgetUnknown: "Hali aniq emas — baho kutilmoqda",
+    budgetUnknown: "Hali aniq emas — narxni siz aytasiz",
     budgetNone: "Ko‘rsatilmagan",
-    edit: "Nimadir o‘zgartirish",
-    confirm: "To‘g‘ri — yuborish",
+    edit: "O‘zgartirish kiritish",
+    confirm: "Hammasi to‘g‘ri — yuborish",
     sending: "Yuborilmoqda…",
   },
 
   success: {
-    title: "Bo‘ldi — buyurtmangiz qabul qilindi.",
-    bodyA: "Ko‘rib chiqaman va sizga shu manzilda qaytaman:",
-    bodyB: " — odatda bir kun ichida. Aniqlashtirmoqchi bo‘lsangiz, shu raqamni saqlab qo‘ying.",
-    copied: "nusxalandi",
-    note: "Eslatma: siz faqat loyiha tayyor bo‘lib, ishlayotganini ko‘rganingizdan keyin to‘laysiz.",
-    done: "Tayyor",
+    title: "Rahmat! Buyurtmangiz qabul qilindi.",
+    bodyA: "Ko‘rib chiqib, sizga shu orqali javob beraman:",
+    bodyB: " — odatda bir kun ichida. Buyurtma raqamini saqlab qo‘ying.",
+    copied: "nusxa olindi",
+    nextTitle: "Endi nima bo‘ladi",
+    next: [
+      "Topshiriqni o‘qib chiqaman",
+      "Narx va muddat bilan bog‘lanaman",
+      "Kelishsak, ishni boshlayman",
+    ],
+    done: "Yopish",
   },
 };

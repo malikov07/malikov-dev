@@ -271,7 +271,6 @@ export default function StyleStrip() {
   return (
     <Section
       id="styles"
-      tone="dark"
       align="center"
       eyebrow={t.styles.eyebrow}
       title={t.styles.title}

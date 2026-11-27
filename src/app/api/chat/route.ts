@@ -72,7 +72,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ turn: salvaged, mode: "ai" });
       }
       return NextResponse.json({
-        turn: scriptedTurn(kind, messages, brief),
+        turn: scriptedTurn(kind, messages, brief, locale),
         mode: "scripted",
       });
     }

@@ -73,20 +73,19 @@ const SCRIPTS: Record<Locale, Script> = {
 
   uz: {
     tooShort:
-      "To‘g‘ri tushunishim uchun biroz batafsilroq ayting — u nima qilishi kerak va kim uchun?",
+      "Yaxshiroq tushunishim uchun biroz batafsilroq yozing: u nima qilishi kerak va kimlar uchun?",
     features:
-      "Tushundim, rahmat — yozib oldim.\n\nOdamlar asosan nima qila olishi kerak? Xohlagancha sanab bering.",
-    timeline: "Yozib oldim. Buni qachonga tayyor bo‘lishini xohlaysiz?",
-    timelineChips: ["Imkon qadar tezroq", "Bir necha hafta ichida", "Shoshilinch emas"],
+      "Tushunarli, yozib oldim.\n\nFoydalanuvchilar unda asosan nima qila olishi kerak? Bilganingizcha sanab bering.",
+    timeline: "Yozib oldim. Qachongacha tayyor bo‘lishi kerak?",
+    timelineChips: ["Iloji boricha tezroq", "Bir necha hafta ichida", "Shoshilinch emas"],
     design:
-      "Yozib oldim. Endi ko‘rinishi haqida — mana bir nechta yo‘nalish. Qaysi biri siz xohlaganingizga yaqinroq?",
-    designAgain: "Qaysi biri yaqinroq bo‘lsa, tanlang — keyin fikringizni o‘zgartirsangiz ham bo‘ladi.",
-    contact:
-      "Ajoyib. Siz bilan qanday bog‘lansam bo‘ladi — va odatda qachon gaplashishga qulay?",
-    contactAgain: "Faqat ismingiz va qulay bog‘lanish usuli kerak.",
+      "Yozib oldim. Endi ko‘rinishi haqida — mana bir nechta uslub. Qaysi biri ko‘nglingizdagiga yaqinroq?",
+    designAgain: "Yaqinrog‘ini tanlang — keyin fikringiz o‘zgarsa ham mayli.",
+    contact: "Zo‘r. Siz bilan qanday bog‘lanay va qachon gaplashish qulay?",
+    contactAgain: "Faqat ismingiz va bog‘lanish usuli kerak.",
     budget:
-      "Oxirgisi — taxminan qanday byudjet ko‘zda tutgandingiz? Agar hali tasavvur qilmasangiz, bu mutlaqo normal, shunday deb belgilang.",
-    review: "Menda bor hamma narsa shu — to‘g‘rimi?",
+      "Oxirgi savol — taxminan qancha byudjet o‘ylagansiz? Hali bilmasangiz, hech qisi yo‘q, shuni belgilang.",
+    review: "Hammasini to‘g‘ri yozib oldimmi?",
     untitled: "Yangi loyiha",
     unspecified: "Ko‘rsatilmagan",
   },

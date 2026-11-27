@@ -116,7 +116,7 @@ export const smooth = (a: number, b: number, x: number) => {
      0.20–0.40  "You describe it"   pieces float off the screens
      0.44–0.62  "I build it"        pieces snap back into place
      0.66–0.84  "You see it work"   screens brighten, the notification lands
-     0.82–1.00  the dive            the phone grows past the screen edges
+     0.82–1.00  the hand-over       the devices recede into the aurora
    ========================================================================== */
 
 /** Placement on screen: CSS-pixel offset from the viewport centre (+y down), and height. */
@@ -130,7 +130,8 @@ const lerpPlace = (a: Place, b: Place, k: number): Place => ({
 
 export const explodeAt = (p: number) => smooth(0.2, 0.34, p) * (1 - smooth(0.46, 0.6, p));
 export const glowAt = (p: number) => smooth(0.64, 0.74, p);
-export const diveAt = (p: number) => Math.pow(smooth(0.82, 1, p), 2.2);
+/** 0 … 1 as the devices fall back into the distance at the end of the hero. */
+export const diveAt = (p: number) => Math.pow(smooth(0.84, 1, p), 1.6);
 
 export function heroPlace(p: number, W: number, H: number): Place {
   const wide = W >= 1024;
@@ -142,8 +143,12 @@ export function heroPlace(p: number, W: number, H: number): Place {
   const stage: Place = wide
     ? { x: W * 0.27, y: 0, size: H * 0.5 }
     : { x: 0, y: -H * 0.19, size: Math.min(H * 0.32, W * 0.6) };
-  const dive: Place = { x: 0, y: 0, size: H * 7 };
-  return lerpPlace(lerpPlace(open, stage, smooth(0.04, 0.2, p)), dive, diveAt(p));
+  // The hand-over: the pair drifts up and away into the aurora, so the next
+  // chapter — on the same aurora — follows with no seam and no colour change.
+  const away: Place = wide
+    ? { x: W * 0.18, y: -H * 0.2, size: H * 0.03 }
+    : { x: 0, y: -H * 0.32, size: H * 0.03 };
+  return lerpPlace(lerpPlace(open, stage, smooth(0.04, 0.2, p)), away, diveAt(p));
 }
 
 /** 1 while an anchor is well inside the viewport, easing to 0 at the edges. */

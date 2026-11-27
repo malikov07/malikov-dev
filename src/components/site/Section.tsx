@@ -2,14 +2,12 @@ import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
-export type Tone = "light" | "dark";
-
 /**
  * Shared section shell: rhythm, heading treatment and max width.
  *
- * `tone` picks the chapter: light sections sit on opaque paper and hide the 3D
- * layer; dark ones are transparent so the aurora shows through, and are what
- * wakes the 3D layer up (see Background3D, which looks for `data-tone`).
+ * Every chapter is dark and transparent, so the aurora the hero opens on runs
+ * behind the whole page. `data-tone="dark"` is what keeps the 3D layer drawing
+ * (see Background3D) and the nav in its white-on-dark state.
  */
 export default function Section({
   id,
@@ -18,54 +16,41 @@ export default function Section({
   accent,
   lead,
   children,
-  tone = "light",
   align = "left",
   className = "",
 }: {
   id?: string;
   eyebrow: string;
   title: string;
-  /** Rendered in the display serif, after the title. */
+  /** Lit with the prism gradient, after the title. */
   accent?: string;
   lead?: string;
   children: ReactNode;
-  tone?: Tone;
   align?: "center" | "left";
   className?: string;
 }) {
   const centered = align === "center";
-  const light = tone === "light";
 
   return (
-    <section
-      id={id}
-      data-tone={tone}
-      className={`relative w-full scroll-mt-24 ${light ? "bg-paper text-ink" : ""} ${className}`}
-    >
-      <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:py-36">
+    <section id={id} data-tone="dark" className={`relative w-full scroll-mt-24 ${className}`}>
+      <div className="mx-auto w-full max-w-6xl px-5 py-24 sm:py-32">
         <div className={centered ? "text-center" : ""}>
           <Reveal>
-            <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
           </Reveal>
 
           <Reveal delay={0.06}>
             <h2
-              className={`mt-6 max-w-4xl text-balance text-[clamp(1.9rem,4.8vw,3.9rem)] font-semibold leading-[0.98] tracking-[-0.045em] ${
+              className={`mt-6 max-w-4xl text-balance text-[clamp(1.9rem,4.6vw,3.7rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white ${
                 centered ? "mx-auto" : ""
-              } ${light ? "text-ink" : "text-white"}`}
+              }`}
             >
-              {/* The separating space belongs to the sans face, not the display
-                  serif — the serif's space is narrow enough at headline size
-                  that two words read as one. */}
-              {title}{" "}
+              {title}
               {accent && (
-                <span
-                  className={`display font-normal tracking-[-0.02em] ${
-                    light ? "text-signal" : "text-prism-a"
-                  }`}
-                >
-                  {accent}
-                </span>
+                <>
+                  {" "}
+                  <span className="prism-text">{accent}</span>
+                </>
               )}
             </h2>
           </Reveal>
@@ -73,9 +58,9 @@ export default function Section({
           {lead && (
             <Reveal delay={0.12}>
               <p
-                className={`mt-6 max-w-2xl text-balance text-[16px] leading-relaxed sm:text-[18px] ${
+                className={`mt-6 max-w-2xl text-balance text-[16px] leading-relaxed text-haze-200 sm:text-[18px] ${
                   centered ? "mx-auto" : ""
-                } ${light ? "text-ink-2" : "text-haze-300"}`}
+                }`}
               >
                 {lead}
               </p>

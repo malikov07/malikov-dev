@@ -5,7 +5,9 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Copy,
   ExternalLink,
+  Languages,
   Loader2,
   MessageSquare,
   RotateCcw,
@@ -30,6 +32,50 @@ function contactHref(method: string, value: string): string | null {
   if (method === "phone") return `tel:${v.replace(/[^\d+]/g, "")}`;
   if (method === "email") return `mailto:${v}`;
   return null;
+}
+
+/** The pipeline a request moves through once it is accepted. */
+const PIPELINE: ProjectStatus[] = ["new", "accepted", "in_progress", "done"];
+
+const LOCALE_NAMES: Record<string, string> = { en: "English", ru: "Russian", uz: "Uzbek" };
+
+/** The brief as plain text, for pasting into a chat or a note. */
+function briefText(p: AdminProject, budget: string, styleLabel?: string): string {
+  const lines = [
+    `${p.ref} — ${p.title}`,
+    "",
+    p.summary,
+    p.features.length ? `\nFeatures:\n${p.features.map((f) => `• ${f}`).join("\n")}` : "",
+    p.scope.length ? `\nScope: ${p.scope.join(", ")}` : "",
+    p.audience ? `For: ${p.audience}` : "",
+    p.languages.length ? `Languages: ${p.languages.join(", ").toUpperCase()}` : "",
+    p.timeline ? `Timeline: ${p.timeline}` : "",
+    p.references ? `Reference: ${p.references}` : "",
+    styleLabel ? `Style: ${styleLabel}` : "",
+    `Budget: ${budget}`,
+    "",
+    `Contact: ${p.contactName} — ${p.contactMethod} ${p.contactValue} (free: ${p.availability})`,
+  ];
+  return lines.filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n").trim();
+}
+
+/** A small button that copies `text` and says so for a moment. */
+function CopyButton({ text, label, className = "" }: { text: string; label: string; className?: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        void navigator.clipboard?.writeText(text);
+        setDone(true);
+        setTimeout(() => setDone(false), 1500);
+      }}
+      className={`inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[12px] text-haze-200 transition hover:border-white/25 hover:text-white ${className}`}
+    >
+      {done ? <Check className="size-3.5 text-emerald-300" /> : <Copy className="size-3.5" />}
+      {done ? "Copied" : label}
+    </button>
+  );
 }
 
 function Field({
@@ -59,6 +105,7 @@ export default function ProjectDetail({ project }: { project: AdminProject }) {
   const [notes, setNotes] = useState(project.adminNotes ?? "");
   const [notesSaved, setNotesSaved] = useState(false);
   const [showChat, setShowChat] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Reset local edit state when a different request is selected.
@@ -68,6 +115,7 @@ export default function ProjectDetail({ project }: { project: AdminProject }) {
     setChanging(false);
     setComment("");
     setShowChat(false);
+    setConfirmDelete(false);
     setError(null);
     setNotesSaved(false);
   }, [project.id, project.adminNotes]);
@@ -115,7 +163,6 @@ export default function ProjectDetail({ project }: { project: AdminProject }) {
   };
 
   const remove = async () => {
-    if (!confirm(`Delete request ${project.ref}? This cannot be undone.`)) return;
     setBusy("delete");
     try {
       await fetch(`/api/admin/projects/${project.id}`, { method: "DELETE" });
@@ -165,9 +212,40 @@ export default function ProjectDetail({ project }: { project: AdminProject }) {
           </span>
         </div>
 
-        <h2 className="mt-3 text-xl font-medium leading-snug tracking-tight text-white">
+        <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-white">
           {project.title}
         </h2>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {project.locale && (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[12px] text-haze-200"
+              title="The language the client used on the site — reply in it"
+            >
+              <Languages className="size-3.5" />
+              Reply in {LOCALE_NAMES[project.locale] ?? project.locale}
+            </span>
+          )}
+          <CopyButton text={briefText(project, budget, style?.label)} label="Copy brief" />
+        </div>
+
+        {/* Where it is in the pipeline. Rejected requests leave it. */}
+        {project.status === "rejected" ? null : (
+          <ol className="mt-4 flex items-center gap-1.5" aria-label="Status">
+            {PIPELINE.map((s, i) => {
+              const at = PIPELINE.indexOf(project.status as ProjectStatus);
+              const done = i <= at;
+              return (
+                <li key={s} className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <span className={`h-1 rounded-full ${done ? STATUS_META[s].dot : "bg-white/10"}`} />
+                  <span className={`truncate text-[10.5px] ${i === at ? "text-white" : done ? "text-haze-300" : "text-haze-400/70"}`}>
+                    {STATUS_META[s].label}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-5">
@@ -394,19 +472,23 @@ export default function ProjectDetail({ project }: { project: AdminProject }) {
             <p className="mt-2 text-[15px] font-medium text-white">
               {project.contactName}
             </p>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1.5 text-[13.5px] text-prism-a transition hover:underline"
-              >
-                {project.contactValue}
-                <ExternalLink className="size-3" />
-              </a>
-            ) : (
-              <p className="mt-1 text-[13.5px] text-haze-200">{project.contactValue}</p>
-            )}
+            <p className="mt-0.5 text-[13.5px] text-haze-200">
+              <span className="capitalize text-haze-400">{project.contactMethod}</span> · {project.contactValue}
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {href && (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[12px] font-medium text-ink-950 transition hover:shadow-[0_8px_24px_-10px_rgba(108,242,200,.9)]"
+                >
+                  {project.contactMethod === "phone" ? "Call" : project.contactMethod === "email" ? "Email" : "Open chat"}
+                  <ExternalLink className="size-3" />
+                </a>
+              )}
+              <CopyButton text={project.contactValue} label="Copy" />
+            </div>
             <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] text-haze-300">
               <Clock className="size-3.5" />
               Free: {project.availability}
@@ -542,15 +624,38 @@ export default function ProjectDetail({ project }: { project: AdminProject }) {
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={remove}
-          disabled={busy === "delete"}
-          className="mt-6 inline-flex items-center gap-1.5 text-[12.5px] text-haze-400 transition hover:text-rose-300 disabled:opacity-50"
-        >
-          <Trash2 className="size-3.5" />
-          Delete this request
-        </button>
+        {confirmDelete ? (
+          <div className="mt-6 flex flex-wrap items-center gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 p-3">
+            <p className="mr-auto text-[12.5px] text-rose-100">
+              Delete {project.ref} for good? This can&rsquo;t be undone.
+            </p>
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(false)}
+              className="rounded-lg border border-white/10 bg-white/[.04] px-3 py-1.5 text-[12.5px] text-haze-200 transition hover:text-white"
+            >
+              Keep it
+            </button>
+            <button
+              type="button"
+              onClick={remove}
+              disabled={busy === "delete"}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-400 px-3 py-1.5 text-[12.5px] font-medium text-ink-950 disabled:opacity-50"
+            >
+              {busy === "delete" ? <Loader2 className="size-3.5 animate-spin" /> : <Trash2 className="size-3.5" />}
+              Delete
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmDelete(true)}
+            className="mt-6 inline-flex items-center gap-1.5 text-[12.5px] text-haze-400 transition hover:text-rose-300"
+          >
+            <Trash2 className="size-3.5" />
+            Delete this request
+          </button>
+        )}
       </div>
     </div>
   );

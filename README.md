@@ -117,32 +117,30 @@ time a request arrives.
 |---|---|
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4 |
-| Typography | Unbounded (headlines) and Manrope (body), both with Cyrillic; Instrument Serif italic for accent words |
+| Typography | Unbounded (headlines) and Manrope (body), both with Cyrillic; accent words take a mint-to-blue gradient (`.prism-text`) rather than a second typeface |
 | Animation | Motion (Framer Motion), Lenis for eased wheel scrolling |
 | 3D | three.js via React Three Fiber + drei, plus hand-written GLSL |
 | Database | Prisma 7 + Postgres, via the node-postgres driver adapter |
 | AI | Gemini / OpenAI / Anthropic, via a small provider layer |
 | i18n | Locale-routed, no library |
 
-### The page: light and dark chapters
+### The page: one aurora, top to bottom
 
-The homepage alternates like a product page. **Dark chapters** (`data-tone="dark"`)
-are transparent and show the fixed 3D layer behind the page; **light chapters**
-sit on opaque paper over it. While only light chapters are on screen the 3D
-layer stops drawing entirely, and the nav switches between ink-on-paper and
-white-on-dark to match whatever is under it.
+Every chapter is dark and transparent (`data-tone="dark"`), so the fixed 3D
+aurora the hero opens on runs behind the whole page — there are no white
+"paper" sections.
 
-| Chapter | Tone | What it does on scroll |
-|---|---|---|
-| Hero | dark | Pinned for ~3 screens. The UI on a 3D phone and browser floats off the screens ("you describe it"), snaps back ("I build it"), and lights up with an order notification ("you see it working"); then the camera dives into the phone as the page washes to white. |
-| Manifesto | light | One statement, lit word by word as it is read. |
-| Services | light | Text scrolls on the left; a coloured tile stays pinned on the right and changes scene. |
-| Ticker | light | Crossing bands of the kinds of work. |
-| Showcase | light | Pinned horizontal gallery — scrolling down slides the project tiles sideways. |
-| Styles | dark | The ten design styles on a draggable 3D carousel. |
-| Process | light | Heading pinned; each step's numeral fills with ink as it arrives. |
-| FAQ | light | — |
-| Call to action, footer | dark | The finished phone and browser return above the last call to action. |
+| Chapter | What it does on scroll |
+|---|---|
+| Hero | Pinned for ~3 screens. The UI on a 3D phone and browser floats off the screens ("you describe it"), snaps back ("I build it"), and lights up with an order notification ("you see it working"); then the pair recedes into the aurora. |
+| Manifesto | One statement, lit word by word as it is read. |
+| Services | Text scrolls on the left; a coloured tile stays pinned on the right and changes scene. |
+| Ticker | Crossing bands of the kinds of work. |
+| Work | Pinned horizontal gallery of **real projects** — each tile opens its page under `/projects`. |
+| Styles | The ten design styles on a draggable 3D carousel. |
+| Process | Heading pinned; each step's numeral fills with the gradient as it arrives. |
+| FAQ | — |
+| Call to action, footer | The finished phone and browser return above the last call to action. |
 
 Scroll-scrubbed values use `useScrub` (`src/components/ui/useScrub.ts`) rather
 than `useTransform(progress, input, output)`: Motion hands scroll-linked opacity
@@ -164,8 +162,8 @@ ignores the input range.
 - **dust** — points at several depths that drift at different speeds as the
   page scrolls.
 
-In the hero, the devices' position and size, how far apart the UI is, and the
-dive all come from the hero's scroll progress (`heroPlace`, `explodeAt`,
+In the hero, the devices' position and size, how far apart the UI is, and how
+they recede at the end all come from the hero's scroll progress (`heroPlace`, `explodeAt`,
 `glowAt` and `diveAt` in `story.ts`,
 keyed to the same scroll windows as the scene text in `Hero.tsx` — change them
 together). Elsewhere it fits itself to any element marked `data-three-anchor`
@@ -203,24 +201,33 @@ Almost everything a non-developer would want to change lives in a few files:
   asks things in, and what it must never say.
 - **`src/components/request/ChatWidgets.tsx`** — the suggested budget bands.
 
-Landing page sections are separate components in `src/components/site/`.
+Landing page sections are separate components in `src/components/site/`;
+portfolio content is in `src/lib/projects.ts` (see below).
 
 ### Tuning the look
 
-Light chapters use the `paper` / `ink` / `signal` tokens in `globals.css`, and
-the project tiles use the `tile-*` colours (one flat colour per tile). Dark
-chapters use the three `--color-prism-*` tokens (mint, electric blue, coral);
+The page uses the three `--color-prism-*` tokens (mint, electric blue, coral);
 the 3D scene repeats those as constants in `story.ts` and `aurora.ts`, so change all three places together. The glass look is the
 `MeshTransmissionMaterial` props in `Device.tsx`; the quality tiers are in
 `detectTier()` in `story.ts`. The product scenes on the tiles are in
 `src/components/site/Scenes.tsx`.
 
-### A note on the showcase
+### The portfolio
 
-The **What I build** gallery shows project *types* with abstract UI scenes, not
-screenshots of real client work — nothing on the site claims a client or a
-result that hasn't happened. Once you have real projects, replace the items in
-`src/components/site/Showcase.tsx` with them.
+`/[locale]/projects` lists finished projects, and each has its own page at
+`/[locale]/projects/<slug>`. The content lives in **`src/lib/projects.ts`** —
+every text field holds en/ru/uz side by side — and the screenshots in
+**`public/projects/`**. `FEATURED` in the same file picks the six shown in the
+homepage gallery.
+
+Everything there is a claim about real work, so keep it factual: screenshots
+come from the live sites (or the project's own files), and figures that drift
+carry an `asOf` date. A project without screens can use a drawn cover
+(`scene`, see `ProjectCover.tsx`), as the dormitory bot does.
+
+"Order something similar" on a project page opens the intake chat with that
+project as the reference, so both the assistant and the final brief know what
+"like this" means.
 
 ---
 

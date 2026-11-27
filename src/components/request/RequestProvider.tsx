@@ -18,8 +18,14 @@ import KindPicker from "./KindPicker";
 
 type Step = "kind" | "chat";
 
+/** What the visitor was looking at when they opened the request. */
+export type RequestContext = {
+  /** A portfolio project's title, for "order something similar". */
+  project?: string;
+};
+
 type Ctx = {
-  open: (kind?: ProjectKind) => void;
+  open: (kind?: ProjectKind, context?: RequestContext) => void;
   close: () => void;
   isOpen: boolean;
 };
@@ -37,11 +43,13 @@ export default function RequestProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<Step>("kind");
   const [kind, setKind] = useState<ProjectKind>("website");
+  const [context, setContext] = useState<RequestContext>({});
   const panelRef = useRef<HTMLDivElement | null>(null);
   const restoreFocus = useRef<HTMLElement | null>(null);
 
-  const open = useCallback((preset?: ProjectKind) => {
+  const open = useCallback((preset?: ProjectKind, ctx?: RequestContext) => {
     restoreFocus.current = document.activeElement as HTMLElement | null;
+    setContext(ctx ?? {});
     if (preset) {
       setKind(preset);
       setStep("chat");
@@ -153,7 +161,7 @@ export default function RequestProvider({ children }: { children: ReactNode }) {
               <motion.div
                 ref={panelRef}
                 tabIndex={-1}
-                className="glass-strong relative w-full max-w-3xl overflow-hidden rounded-[26px] outline-none"
+                className="glass-strong relative w-full max-w-3xl overflow-hidden rounded-[28px] outline-none"
                 initial={{ opacity: 0, y: 26, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -175,12 +183,14 @@ export default function RequestProvider({ children }: { children: ReactNode }) {
                   <KindPicker
                     onPick={(k) => {
                       setKind(k);
+                      setContext({});
                       setStep("chat");
                     }}
                   />
                 ) : (
                   <IntakeChat
                     kind={kind}
+                    context={context}
                     onBack={() => setStep("kind")}
                     onClose={close}
                   />

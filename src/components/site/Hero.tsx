@@ -92,9 +92,6 @@ export default function Hero() {
 
   const hintOpacity = useScrub(p, [0, 0.06], [1, 0]);
   const barOpacity = useScrub(p, [0.17, 0.22, 0.82, 0.87], [0, 1, 1, 0]);
-  // The dive: the phone grows past the screen and the page washes to paper,
-  // handing over to the light chapter that follows without a seam.
-  const wash = useScrub(p, [0.88, 0.99], [0, 1]);
 
   return (
     <section
@@ -123,8 +120,7 @@ export default function Hero() {
                   <EnterWords text={t.hero.titleBuilt} delay={0.1} />{" "}
                   <EnterWords
                     text={t.hero.titleProperly}
-                    className="display font-normal tracking-[-0.02em]"
-                    wordClassName="text-prism-a"
+                    wordClassName="prism-text"
                     delay={0.14}
                   />
                 </span>
@@ -201,8 +197,6 @@ export default function Hero() {
             />
           </span>
         </motion.div>
-
-        <motion.div style={{ opacity: wash }} className="paper-surface pointer-events-none absolute inset-0" />
       </div>
     </section>
   );

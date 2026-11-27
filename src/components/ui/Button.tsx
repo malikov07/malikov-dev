@@ -23,7 +23,7 @@ const VARIANTS: Record<Variant, string> = {
   prism:
     "bg-white text-ink-950 shadow-[0_10px_34px_-10px_rgba(108,242,200,.7)] " +
     "hover:shadow-[0_16px_46px_-10px_rgba(95,139,255,.85)] hover:-translate-y-0.5",
-  // The same role on a light chapter: a solid ink pill.
+  // The same role on a light surface: a solid ink pill.
   ink:
     "bg-ink text-white shadow-[0_12px_30px_-14px_rgba(11,12,15,.55)] " +
     "hover:bg-signal hover:shadow-[0_18px_40px_-14px_rgba(42,92,255,.6)] hover:-translate-y-0.5",

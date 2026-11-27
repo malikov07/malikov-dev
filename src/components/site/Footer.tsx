@@ -1,20 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useT } from "@/components/i18n/LocaleProvider";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Logo from "./Logo";
 
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
-  const t = useT();
+  const { locale, t } = useLocale();
+  const home = `/${locale}`;
 
   const nav = [
-    { href: "#services", label: t.nav.services },
-    { href: "#work", label: t.nav.work },
-    { href: "#styles", label: t.nav.styles },
-    { href: "#process", label: t.nav.process },
-    { href: "#faq", label: t.nav.faq },
+    { href: `${home}#services`, label: t.nav.services },
+    { href: `${home}/projects`, label: t.nav.projects },
+    { href: `${home}#styles`, label: t.nav.styles },
+    { href: `${home}#process`, label: t.nav.process },
+    { href: `${home}#faq`, label: t.nav.faq },
   ];
 
   return (

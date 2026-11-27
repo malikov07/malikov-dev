@@ -3,19 +3,22 @@
  *
  * `ru.ts` and `uz.ts` are typed against this shape, so adding a key here makes
  * TypeScript demand a translation in both of the others. Keep it that way.
+ *
+ * Project write-ups (the portfolio) live in `src/lib/projects.ts`, not here:
+ * they are content, with their own three languages side by side.
  */
 export const en = {
   meta: {
     title: "IT-Network — Websites & Telegram bots, built properly",
     description:
-      "Custom websites, Telegram bots and automation. Describe your idea to the AI assistant, get a plan in minutes, and pay only after you see the finished project.",
+      "Custom websites, Telegram bots and automation. Describe your idea to the assistant, get a fixed price within a day, and pay once you've seen the finished project working.",
     ogDescription:
-      "Describe your idea, get a plan in minutes, pay only after you see the result.",
+      "Describe your idea, get a fixed price within a day, pay once you've seen it working.",
   },
 
   nav: {
     services: "Services",
-    work: "What I build",
+    projects: "Projects",
     styles: "Styles",
     process: "How it works",
     faq: "FAQ",
@@ -31,12 +34,12 @@ export const en = {
     titleLine1: "Websites and Telegram bots,",
     titleBuilt: "built",
     titleProperly: "properly.",
-    lead: "Describe what you want in your own words — no technical knowledge needed. You'll get a clear plan in minutes, and you only pay once the project is finished and you've seen it working.",
+    lead: "Describe what you need in your own words — no technical knowledge required. Within a day you'll have a clear plan and a fixed price.",
     ctaPrimary: "Request a project",
-    ctaSecondary: "See what I build",
+    ctaSecondary: "See projects",
     promiseA: "Pay after delivery",
     promiseB: "Reply within a day",
-    promiseC: "Fixed price up front",
+    promiseC: "Price agreed up front",
     scrollDown: "Scroll down",
   },
 
@@ -52,8 +55,8 @@ export const en = {
 
   /** The statement that is read word by word as it scrolls into view. */
   manifesto: {
-    eyebrow: "Why it works",
-    text: "You shouldn't need to speak developer to get something built. Explain your idea the way you'd tell a friend. I turn it into a plan, a fixed price and a working product — and you pay only once you've seen it run.",
+    eyebrow: "Why it's easy",
+    text: "You don't need to speak developer to get something built. Explain your idea the way you'd tell a friend, and I'll turn it into a plan, a fixed price and a product people actually use.",
   },
 
   /** Words on the moving band under the hero. Short: each is set very large. */
@@ -62,31 +65,31 @@ export const en = {
     "Telegram bots",
     "Online stores",
     "Mini Apps",
-    "Booking systems",
-    "Dashboards",
+    "Booking",
+    "Admin panels",
     "Automation",
     "Integrations",
   ],
 
   services: {
-    eyebrow: "What I do",
+    eyebrow: "Services",
     title: "Three kinds of work,",
     accent: "one standard.",
-    lead: "Whichever you need, the process is the same: you describe it, I plan it, you approve it, then you see it working before any money changes hands.",
+    lead: "Whichever you need, the process is the same: you describe it, I plan it, you approve it, and the work starts.",
     start: "Start a request",
     website: {
       title: "Websites",
-      body: "Fast, good-looking sites that work properly on a phone and actually bring you customers.",
+      body: "Fast sites that work properly on a phone and bring you customers.",
       points: [
         "Landing pages & portfolios",
         "Online stores with payments",
         "Booking and enquiry forms",
-        "Admin area to manage it yourself",
+        "An admin area you run yourself",
       ],
     },
     bot: {
       title: "Telegram bots",
-      body: "Your business inside Telegram — taking orders and answering customers while you sleep.",
+      body: "Your business inside Telegram — taking orders and answering customers while you rest.",
       points: [
         "Shop & ordering bots",
         "Booking and reminders",
@@ -96,65 +99,65 @@ export const en = {
     },
     other: {
       title: "Everything else",
-      body: "The awkward jobs: automating the boring parts, connecting tools, or rescuing a stalled project.",
+      body: "Automating repetitive work, connecting services together, or finishing a project that stalled.",
       points: [
         "Automation scripts",
-        "Connecting services together",
-        "Collecting & cleaning data",
+        "Connecting services (APIs)",
+        "Collecting & sorting data",
         "Fixing or finishing existing work",
       ],
     },
   },
 
-  showcase: {
-    eyebrow: "Showcase",
-    title: "What I build,",
-    accent: "and what it costs you to ask.",
-    lead: "Nothing. Pick anything close to your idea and start a request — the assistant works out the details with you in a couple of minutes.",
-    requestAria: "Request a project like: {title}",
-    items: {
-      landing: {
-        title: "Landing pages that convert",
-        body: "One focused page built around a single action — call, order, or book. Loads fast, looks sharp on a phone.",
-        tags: ["Landing", "Portfolio", "Launch page"],
-      },
-      shopBot: {
-        title: "Shop bots that take orders",
-        body: "Customers browse, order and pay without ever leaving Telegram. You get every order in a chat.",
-        tags: ["Catalogue", "Payments", "Orders"],
-      },
-      store: {
-        title: "Online stores",
-        body: "A real shop: products, cart, card payments and a place for you to manage stock yourself.",
-        tags: ["Cart", "Payments", "Admin"],
-      },
-      booking: {
-        title: "Booking & appointments",
-        body: "Clients pick a slot, you get notified, nobody double-books. Works for salons, clinics and studios.",
-        tags: ["Calendar", "Reminders", "No-shows"],
-      },
-      dashboard: {
-        title: "Dashboards & admin panels",
-        body: "See what's happening in your business at a glance, and change things without calling a developer.",
-        tags: ["Reports", "Roles", "Exports"],
-      },
-      automation: {
-        title: "Automation & integrations",
-        body: "Make the boring work happen by itself — moving data between tools, generating reports, sending alerts.",
-        tags: ["Scripts", "APIs", "Scraping"],
-      },
+  /** The homepage gallery of real projects; the full list is /projects. */
+  work: {
+    eyebrow: "Projects",
+    title: "Real projects,",
+    accent: "already in use.",
+    lead: "Not mock-ups — sites and bots built for real clients and real users. Open any of them to see what it does.",
+    open: "View project",
+    allTitle: "See every project",
+    allBody: "{count} projects — websites, Telegram bots and more, each with screenshots and details.",
+    all: "All projects",
+  },
+
+  /** The /projects page and each project's own page. */
+  projects: {
+    metaTitle: "Projects",
+    metaDescription:
+      "Websites, Telegram bots and other projects built by IT-Network — with screenshots and details of what each one does.",
+    eyebrow: "Portfolio",
+    title: "Projects I've",
+    accent: "built.",
+    lead: "Websites, Telegram bots and more — each one made for real users. Open a project to see what it does and which part of it was my work.",
+    filterAll: "All",
+    filters: {
+      website: "Websites",
+      telegram_bot: "Telegram bots",
+      other: "Other",
     },
-    bandTitle: "Don't see your idea here?",
-    bandBody:
-      "That's normal — most projects are a mix. Describe yours in plain words and the assistant will shape it into a proper brief.",
-    bandNote: "Takes about two minutes · No payment until it's built",
+    open: "View",
+    about: "About the project",
+    features: "What it does",
+    role: "My part",
+    stack: "Built with",
+    year: "Year",
+    type: "Type",
+    links: "Links",
+    screens: "Screens",
+    similar: "Order something similar",
+    back: "All projects",
+    next: "Next project",
+    ctaTitle: "Need something like this?",
+    ctaBody: "Describe your idea — within a day you'll have a reply with a price and a timeline.",
+    cta: "Request a project",
   },
 
   styles: {
-    eyebrow: "Ten directions",
+    eyebrow: "Ten styles",
     title: "Pick the look.",
     accent: "No design vocabulary required.",
-    lead: "During the chat you'll see these as real previews and just point at the one you like. Not sure? Say so, and I'll choose what suits your business.",
+    lead: "During the chat you'll see these as live previews and just point at the one you like. Not sure? Say so, and I'll choose what suits your business.",
     note: "Drag to spin · Click any style to start a request with it",
     noteTouch: "Swipe to browse · Tap any style to start a request with it",
     requestAria: "Request a project in the {label} style",
@@ -162,65 +165,65 @@ export const en = {
 
   process: {
     eyebrow: "How it works",
-    title: "Four steps, and",
-    accent: "you pay last.",
-    lead: "The order matters. You see a working project before you spend anything, which means the risk of it going wrong sits with me, not with you.",
+    title: "Four steps,",
+    accent: "and you pay last.",
+    lead: "You see the finished project before you pay for it, so the risk of it going wrong sits with me, not with you.",
     steps: [
       {
         title: "Tell me what you want",
-        body: "Open the chat and describe your idea however you like. The assistant asks a few simple questions, shows you design options, and writes the brief for you.",
+        body: "Open the chat and describe your idea however you like. The assistant asks a few simple questions, shows you design options and writes the brief for you.",
         meta: "About 2 minutes",
       },
       {
-        title: "I review and reply",
-        body: "I read the brief properly and get back to you with a fixed price and a realistic timeline. If it isn't something I can do well, I'll tell you that instead of taking your money.",
+        title: "I reply with a price",
+        body: "I read the brief properly and come back with a fixed price and a realistic timeline. If it isn't something I can do well, I'll tell you so.",
         meta: "Usually within a day",
       },
       {
         title: "I build it",
-        body: "You get progress updates as it comes together, and you can ask for changes along the way — not just at the end when it's expensive to fix.",
+        body: "You see progress as it comes together and can ask for changes along the way — not only at the end, when they're expensive.",
         meta: "Timeline agreed up front",
       },
       {
-        title: "You see it, then you pay",
-        body: "The finished project goes live for you to try properly. Money only changes hands once you're happy with what's in front of you.",
-        meta: "Zero risk to you",
+        title: "You check it, then you pay",
+        body: "You try the finished project properly. Payment happens only once you're happy with what's in front of you.",
+        meta: "No risk for you",
       },
     ],
   },
 
   faq: {
     eyebrow: "Questions",
-    title: "The things people",
+    title: "Questions people",
     accent: "actually ask.",
     items: [
       {
         q: "Do I really only pay at the end?",
-        a: "Yes. You see the finished project working before any money changes hands. For larger projects we can split it into stages, and you still see each stage working before you pay for it.",
+        a: "Yes. You see the finished project working before any money changes hands. Larger projects are split into stages, and each stage works the same way.",
       },
       {
         q: "What if I don't like the result?",
-        a: "Then it isn't finished. Changes during the build are part of the job, not an extra. If it's genuinely not what we agreed and I can't put it right, you don't pay.",
+        a: "Then it isn't finished. Changes during the build are part of the price. If it's genuinely not what we agreed and I can't put it right, you don't pay.",
       },
       {
         q: "How much does a project cost?",
-        a: "It depends entirely on what it does. A simple landing page and a full online store are very different jobs. Send a request and you'll get a fixed price before anything starts — no hourly surprises.",
+        a: "It depends on what it does — a simple landing page and a full online store are very different jobs. Send a request and you'll get a fixed price before anything starts, and it doesn't change afterwards.",
       },
       {
         q: "I don't know anything technical. Is that a problem?",
-        a: "Not at all — the assistant is built for exactly that. Describe what you want the way you'd explain it to a friend. It never asks technical questions, and it shows you pictures instead of jargon when it comes to design.",
+        a: "Not at all — the assistant is built for exactly that. Say what you want in plain words. It never asks technical questions, and it shows you pictures instead of design jargon.",
       },
       {
         q: "Who owns the finished project?",
-        a: "You do. The code, the design and the accounts are yours, handed over at the end. You're never locked into me to keep it running.",
+        a: "You do. The code, the design and the accounts are handed over to you at the end. You're never tied to me to keep it running.",
       },
       {
         q: "Can you fix or finish something that already exists?",
-        a: 'Often, yes. Pick "Something else" when you start a request and describe what you have and what\'s wrong with it. If it\'s beyond saving I\'ll say so honestly.',
+        a: 'Often, yes. Pick "Something else" when you start a request and describe what you have and what isn\'t working. If it\'s beyond saving, I\'ll say so honestly.',
       },
       {
-        q: "Why are mobile apps disabled?",
-        a: "Because I'd rather do three things properly than four things badly. Mobile apps open once I can hold them to the same standard — it's coming.",
+        q: "Why are mobile apps closed for now?",
+        a: "Because I'd rather do three things well than four things half-way. Mobile apps open once I can hold them to the same standard.",
       },
     ],
   },
@@ -229,13 +232,12 @@ export const en = {
     eyebrow: "Ready when you are",
     titleA: "Describe your idea.",
     titleB: "See it before you pay.",
-    lead: "Two minutes of questions, no obligation, and a real answer from a real person within a day.",
+    lead: "Two minutes of questions, no obligation, and a reply from me within a day.",
     button: "Request a project",
   },
 
   footer: {
-    blurb:
-      "Websites, Telegram bots and automation, built to a standard worth paying for — after you've seen it working.",
+    blurb: "Websites, Telegram bots and automation — built carefully and delivered on time.",
     explore: "Explore",
     rights: "All rights reserved.",
     admin: "Admin",
@@ -243,36 +245,51 @@ export const en = {
 
   kinds: {
     heading: "What should we build?",
-    lead: "Pick a category and I'll ask you a few quick questions — no technical knowledge needed. It takes about two minutes.",
-    footnote: "You only pay once the project is finished and you've seen it working.",
+    lead: "Pick a type and I'll ask a few simple questions — no technical knowledge needed. It takes about two minutes.",
+    footnote: "Sending a request is free and doesn't commit you to anything.",
     soon: "Soon",
     website: {
       label: "Website",
       tagline: "Landing pages, stores, dashboards",
       blurb:
-        "A site people visit in a browser — from a one-page launch site to a full store with payments and an admin area.",
+        "A site people open in a browser — from a one-page launch site to a full store with payments and an admin area.",
       examples: ["Landing page", "Online store", "Portfolio"],
+      starters: [
+        "A menu and table booking site for my restaurant",
+        "A product catalogue for my shop",
+        "A portfolio site about my work",
+      ],
     },
     telegram_bot: {
-      label: "Telegram Bot",
+      label: "Telegram bot",
       tagline: "Shops, booking, automation",
       blurb:
-        "A bot your customers talk to inside Telegram. Takes orders, answers questions, collects payments, notifies you.",
+        "A bot your customers talk to inside Telegram. Takes orders, answers questions, collects payments and notifies you.",
       examples: ["Shop bot", "Booking bot", "Support bot"],
+      starters: [
+        "An ordering bot for my clothing shop",
+        "A booking bot for my barbershop",
+        "A bot that checks people joined my channel",
+      ],
     },
     other: {
       label: "Something else",
-      tagline: "Scripts, integrations, source code",
+      tagline: "Scripts, integrations, fixes",
       blurb:
-        "Automation scripts, API integrations, scrapers, fixing or finishing an existing project, or source code you can build on.",
+        "Automation scripts, API integrations, collecting data, or fixing and finishing a project that already exists.",
       examples: ["Automation", "Integrations", "Scraper"],
+      starters: [
+        "Build my Excel reports automatically",
+        "Connect my website to Telegram",
+        "Fix a project that stopped working",
+      ],
     },
     mobile_app: {
-      label: "Mobile App",
+      label: "Mobile app",
       tagline: "iOS & Android",
-      blurb:
-        "Native and cross-platform mobile apps. Not open for new requests yet — this lands soon.",
-      examples: ["iOS", "Android", "React Native"],
+      blurb: "Apps for iOS and Android. Not open for new requests yet — coming soon.",
+      examples: ["iOS", "Android", "Flutter"],
+      starters: [] as string[],
     },
   },
 
@@ -284,13 +301,18 @@ export const en = {
     send: "Send",
     privacy: "Your details are only used to reply to this request.",
     greetingWebsite:
-      "Hi! I'm here to work out exactly what you need, so nothing gets lost before we start.\n\nSo — what kind of website do you have in mind? Tell me about it in your own words, whatever level of detail you have.",
+      "Hi! Let's work out exactly what kind of website you need.\n\nWhat do you have in mind? Describe it in your own words, with as much or as little detail as you have.",
     greetingBot:
-      "Hi! Let's figure out what your bot should do.\n\nTell me about it in your own words — what should it do for you or your customers? No need to be technical.",
+      "Hi! Let's work out what your bot should do.\n\nWhat should it do for you or your customers? Plain words are perfect.",
     greetingOther:
-      "Hi! Tell me what you need built.\n\nIt can be a script, an integration, fixing something that's broken, or finishing a project someone else started. Describe it however makes sense to you.",
-    errorGeneric: "Something went wrong.",
-    errorSend: "Could not send your request.",
+      "Hi! Tell me what you need done.\n\nIt can be a script, an integration, fixing something that's broken, or finishing a project someone else started.",
+    greetingSimilar:
+      "Hi! You'd like something like «{project}» — great.\n\nWhat should your version do, and who is it for? Describe it however suits you.",
+    similarRef: "Similar to the «{project}» project from the portfolio",
+    startersTitle: "Or start from an example:",
+    stages: ["Idea", "Design", "Details", "Contact", "Budget", "Confirm"],
+    errorGeneric: "Something went wrong. Please try again.",
+    errorSend: "Could not send your request. Please try again.",
   },
 
   design: {
@@ -310,15 +332,15 @@ export const en = {
     valueError: "Please add your {method}.",
     when: "When are you free to talk?",
     slots: ["Anytime", "Morning", "Afternoon", "Evening", "Weekends"],
-    exactPlaceholder: "Anything more exact? e.g. after 6pm on weekdays (optional)",
+    exactPlaceholder: "More exact? e.g. after 6pm on weekdays (optional)",
     continue: "Continue",
-    echo: "My name is {name}. Reach me on {method}: {value}. I'm free {availability}.",
+    echo: "My name is {name}. Reach me on {method}: {value}. Best time to talk: {availability}.",
     anytime: "anytime",
   },
 
   budget: {
     currency: "Currency",
-    customPlaceholder: "Or type your own number…",
+    customPlaceholder: "Or type your own amount…",
     send: "Send",
     dontKnow: "I don't know — you tell me",
     dontKnowEcho: "Honestly, I have no idea what this should cost.",
@@ -336,9 +358,9 @@ export const en = {
     audience: "For",
     languages: "Languages",
     timing: "Timing",
-    likes: "Likes",
+    likes: "Reference",
     contact: "Contact",
-    free: "Free",
+    free: "Best time",
     budget: "Budget",
     budgetUnknown: "Not sure yet — open to a quote",
     budgetNone: "Not stated",
@@ -348,12 +370,17 @@ export const en = {
   },
 
   success: {
-    title: "Got it — your request is in.",
-    bodyA: "I'll review it and get back to you on",
+    title: "Thank you — your request is in.",
+    bodyA: "I'll review it and reply on",
     bodyB: ", usually within a day. Keep this reference in case you want to follow up.",
     copied: "copied",
-    note: "Remember: you pay only after the project is finished and you've seen it working.",
-    done: "Done",
+    nextTitle: "What happens next",
+    next: [
+      "I read your brief",
+      "I reply with a price and a timeline",
+      "If we agree, the work starts",
+    ],
+    done: "Close",
   },
 };
 

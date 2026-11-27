@@ -2,7 +2,7 @@
 
 import type { ComponentProps, ReactNode } from "react";
 import type { ProjectKind } from "@/lib/catalog";
-import { useRequest } from "@/components/request/RequestProvider";
+import { useRequest, type RequestContext } from "@/components/request/RequestProvider";
 import { Button } from "@/components/ui/Button";
 
 /**
@@ -11,15 +11,17 @@ import { Button } from "@/components/ui/Button";
  */
 export default function RequestButton({
   kind,
+  context,
   children,
   ...props
 }: {
   kind?: ProjectKind;
+  context?: RequestContext;
   children: ReactNode;
 } & Omit<ComponentProps<typeof Button>, "children" | "onClick">) {
   const { open } = useRequest();
   return (
-    <Button onClick={() => open(kind)} {...props}>
+    <Button onClick={() => open(kind, context)} {...props}>
       {children}
     </Button>
   );

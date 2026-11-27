@@ -19,14 +19,14 @@ function Item({
   onToggle: () => void;
 }) {
   return (
-    <div className="border-b border-ink/10">
+    <div className="border-b border-white/10">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         className="group flex w-full items-center gap-6 py-6 text-left sm:py-7"
       >
-        <span className="flex-1 text-[18px] font-semibold tracking-[-0.02em] text-ink sm:text-[22px]">
+        <span className="flex-1 text-[18px] font-semibold tracking-[-0.02em] text-white sm:text-[21px]">
           {q}
         </span>
         <motion.span
@@ -34,8 +34,8 @@ function Item({
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors duration-300 ${
             open
-              ? "border-ink bg-ink text-white"
-              : "border-ink/15 text-ink group-hover:border-ink"
+              ? "border-white bg-white text-ink-950"
+              : "border-white/20 text-white group-hover:border-white/60"
           }`}
         >
           <Plus className="size-4" />
@@ -51,7 +51,7 @@ function Item({
             transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <p className="max-w-2xl pb-7 pr-16 text-[16px] leading-relaxed text-ink-2">{a}</p>
+            <p className="max-w-2xl pb-7 pr-16 text-[16px] leading-relaxed text-haze-200">{a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -70,7 +70,7 @@ export default function Faq() {
       title={t.faq.title}
       accent={t.faq.accent}
     >
-      <div className="border-t border-ink/10">
+      <div className="border-t border-white/10">
         {t.faq.items.map((f, i) => (
           <Reveal key={f.q} delay={i * 0.05}>
             <Item

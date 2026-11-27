@@ -69,24 +69,24 @@ export default function Services() {
               }}
               data-index={i}
               className={`py-10 transition-opacity duration-500 lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center lg:py-0 ${
-                active === i ? "lg:opacity-100" : "lg:opacity-25"
+                active === i ? "lg:opacity-100" : "lg:opacity-30"
               }`}
             >
-              <div className={`mb-8 aspect-[4/3] overflow-hidden rounded-[28px] lg:hidden ${s.tile}`}>
+              <div className={`mb-8 aspect-[4/3] overflow-hidden rounded-[28px] ring-1 ring-white/10 lg:hidden ${s.tile}`}>
                 <Fit>
                   <s.Scene />
                 </Fit>
               </div>
 
-              <span className="font-mono text-[13px] text-ink-3">0{i + 1}</span>
-              <h3 className="mt-3 text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-none tracking-[-0.04em]">
+              <span className="font-mono text-[13px] text-prism-a">0{i + 1}</span>
+              <h3 className="mt-3 text-[clamp(1.7rem,3.2vw,2.6rem)] font-semibold leading-none tracking-[-0.04em] text-white">
                 {s.title}
               </h3>
-              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-ink-2">{s.body}</p>
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-haze-200">{s.body}</p>
               <ul className="mt-7 space-y-3">
                 {s.points.map((p) => (
-                  <li key={p} className="flex items-center gap-3 text-[15px] text-ink">
-                    <span className="grid size-5 place-items-center rounded-full bg-ink text-white">
+                  <li key={p} className="flex items-center gap-3 text-[15px] text-haze-100">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-prism-a/15 text-prism-a ring-1 ring-prism-a/30">
                       <Check className="size-3" strokeWidth={3} />
                     </span>
                     {p}
@@ -96,7 +96,7 @@ export default function Services() {
               <RequestTrigger
                 kind={s.kind}
                 aria-label={`${t.services.start} — ${s.title}`}
-                className="group mt-9 inline-flex items-center gap-2 text-[15px] font-semibold text-signal"
+                className="group mt-9 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.05] px-5 py-2.5 text-[14px] font-semibold text-white backdrop-blur-md transition hover:border-white/35 hover:bg-white/[.1]"
               >
                 {t.services.start}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -109,7 +109,7 @@ export default function Services() {
         <div className="hidden lg:block">
           <div className="sticky top-[13vh] h-[74vh]">
             <motion.div
-              className={`relative h-full overflow-hidden rounded-[36px] transition-colors duration-700 ${current.tile}`}
+              className={`relative h-full overflow-hidden rounded-[36px] shadow-[0_50px_120px_-40px_rgba(0,0,0,.8)] ring-1 ring-white/10 transition-colors duration-700 ${current.tile}`}
             >
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.div

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { fontVariables } from "../fonts";
 import "../globals.css";
 
 // The admin panel is an internal tool rather than a client surface, so it stays
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04050a",
+  themeColor: "#070b1d",
   colorScheme: "dark",
 };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${fontVariables} h-full antialiased`}>
       <body className="relative flex min-h-full flex-col bg-ink-950">
         {children}
       </body>

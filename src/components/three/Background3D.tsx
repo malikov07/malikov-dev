@@ -30,9 +30,9 @@ function hasWebGL() {
 export default function Background3D() {
   const [mode, setMode] = useState<"pending" | "3d" | "static">("pending");
   const [ready, setReady] = useState(false);
-  // Whether any dark chapter is on screen. Light chapters are opaque paper and
-  // cover the canvas completely, so while only they are visible the 3D layer
-  // stops drawing — no point spending a GPU frame nobody can see.
+  // Whether any chapter that shows the 3D layer (`data-tone="dark"`) is on
+  // screen. Every chapter does today; the check stays so an opaque section
+  // added later lets the layer stop drawing while it alone fills the screen.
   const [active, setActive] = useState(true);
 
   useEffect(() => {

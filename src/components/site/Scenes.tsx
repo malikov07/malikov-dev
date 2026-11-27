@@ -28,7 +28,9 @@ const STAGE_H = 420;
 
 export function Fit({ children, padding = 0.9 }: { children: ReactNode; padding?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [scale, setScale] = useState(0.8);
+  // Unknown until the box is measured; the stage stays invisible until then,
+  // so a slow device never shows it at a guessed size first.
+  const [scale, setScale] = useState<number | null>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -48,7 +50,9 @@ export function Fit({ children, padding = 0.9 }: { children: ReactNode; padding?
         style={{
           width: STAGE_W,
           height: STAGE_H,
-          transform: `translate(-50%, -50%) scale(${scale})`,
+          transform: `translate(-50%, -50%) scale(${scale ?? 0.5})`,
+          opacity: scale === null ? 0 : 1,
+          transition: "opacity .4s ease",
         }}
       >
         {children}

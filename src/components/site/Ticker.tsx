@@ -9,11 +9,11 @@ function Band({
   reverse = false,
   duration,
   className = "",
-  dark = true,
+  dark = false,
 }: {
   words: string[];
   reverse?: boolean;
-  /** White type for the ink band; ink type for the faint band on paper. */
+  /** Ink type for the white band; white outline type for the faint band. */
   dark?: boolean;
   duration: number;
   className?: string;
@@ -34,7 +34,13 @@ function Band({
             <span key={`${copy}-${i}`} className="flex items-center">
               <span
                 className={`whitespace-nowrap font-heading px-5 text-[clamp(1.7rem,4.4vw,3.6rem)] font-semibold leading-none tracking-[-0.045em] sm:px-8 ${
-                  i % 2 ? (dark ? "text-outline" : "text-outline-ink") : dark ? "text-white" : "text-ink"
+                  dark
+                    ? i % 2
+                      ? "text-outline-ink"
+                      : "text-ink"
+                    : i % 2
+                      ? "text-outline"
+                      : "text-white/80"
                 }`}
               >
                 {w}
@@ -60,8 +66,8 @@ function Spark() {
 }
 
 /**
- * Two crossing bands of the kinds of work: a solid ink band over a faint
- * outlined one turning the other way. Sits on paper between two light chapters.
+ * Two crossing bands of the kinds of work: a solid white band over a faint
+ * outlined one turning the other way, both over the aurora.
  * Pure decoration — the same list is said properly in the sections below —
  * so it is hidden from assistive tech.
  */
@@ -70,7 +76,7 @@ export default function Ticker() {
   const words = t.ticker;
 
   return (
-    <div aria-hidden data-tone="light" className="relative isolate overflow-hidden bg-paper py-16 sm:py-24">
+    <div aria-hidden data-tone="dark" className="relative isolate overflow-hidden py-16 sm:py-24">
       {/* Defined once; every spark on both bands points at it. */}
       <svg width="0" height="0" className="absolute">
         <defs>
@@ -87,10 +93,10 @@ export default function Ticker() {
         reverse
         dark={false}
         duration={70}
-        className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3deg] opacity-60"
+        className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3deg] opacity-50"
       />
-      <div className="relative -mx-[5%] rotate-[-2.5deg] bg-ink py-5 shadow-[0_40px_80px_-40px_rgba(11,12,15,.6)] sm:py-7">
-        <Band words={words} duration={46} />
+      <div className="relative -mx-[5%] rotate-[-2.5deg] bg-white py-5 shadow-[0_40px_90px_-30px_rgba(95,139,255,.55)] sm:py-7">
+        <Band words={words} duration={46} dark />
       </div>
     </div>
   );

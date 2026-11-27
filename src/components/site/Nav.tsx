@@ -10,53 +10,30 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
-import { useT } from "@/components/i18n/LocaleProvider";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Logo from "./Logo";
 import RequestButton from "./RequestButton";
 
 export default function Nav() {
-  const t = useT();
+  const { locale, t } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollY } = useScroll();
 
+  // Absolute, so they work from the project pages too; on the homepage the
+  // browser treats them as in-page jumps.
+  const home = `/${locale}`;
   const links = [
-    { href: "#services", label: t.nav.services },
-    { href: "#work", label: t.nav.work },
-    { href: "#styles", label: t.nav.styles },
-    { href: "#process", label: t.nav.process },
-    { href: "#faq", label: t.nav.faq },
+    { href: `${home}#services`, label: t.nav.services },
+    { href: `${home}/projects`, label: t.nav.projects },
+    { href: `${home}#styles`, label: t.nav.styles },
+    { href: `${home}#process`, label: t.nav.process },
+    { href: `${home}#faq`, label: t.nav.faq },
   ];
 
-  // Which chapter is under the bar: it turns ink-on-paper over the light
-  // sections and stays white-on-dark over the 3D ones.
-  const [tone, setTone] = useState<"dark" | "light">("dark");
-  const readTone = () => {
-    const probeY = 36;
-    for (const el of document.elementsFromPoint(window.innerWidth / 2, probeY)) {
-      if (el.closest("header")) continue;
-      const host = el.closest<HTMLElement>("[data-tone]");
-      if (host) {
-        setTone(host.dataset.tone === "light" ? "light" : "dark");
-        return;
-      }
-    }
-  };
-
-  // Condense into a pill once the page starts moving. The tone is read on the
-  // next frame too: a jump (an anchor link, a restored scroll position) can fire
-  // its scroll event before the new layout is in place.
-  useMotionValueEvent(scrollY, "change", (v) => {
-    setScrolled(v > 40);
-    readTone();
-    requestAnimationFrame(readTone);
-  });
-  useEffect(() => {
-    readTone();
-    setScrolled(window.scrollY > 40);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  const light = tone === "light";
+  // Condense into a pill once the page starts moving.
+  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 40));
+  useEffect(() => setScrolled(window.scrollY > 40), []);
 
   return (
     <>
@@ -73,17 +50,15 @@ export default function Nav() {
           className={`flex w-full max-w-[76rem] items-center gap-3 rounded-full border transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${
             !scrolled
               ? "border-transparent px-3 py-3 sm:px-5"
-              : light
-                ? "border-ink/8 bg-paper/75 px-3 py-2 shadow-[0_18px_40px_-26px_rgba(11,12,15,.45)] backdrop-blur-xl backdrop-saturate-150 sm:px-5 sm:py-2.5"
-                : "border-white/12 bg-ink-950/45 px-3 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,1)] backdrop-blur-xl backdrop-saturate-150 sm:px-5 sm:py-2.5"
+              : "border-white/12 bg-ink-950/45 px-3 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,1)] backdrop-blur-xl backdrop-saturate-150 sm:px-5 sm:py-2.5"
           }`}
         >
           <Link
-            href="/"
+            href={home}
             className="flex shrink-0 items-center pl-1"
             aria-label={t.nav.home}
           >
-            <Logo spin tone={tone} />
+            <Logo spin />
           </Link>
 
           <div className="mx-auto hidden items-center gap-0.5 xl:flex">
@@ -91,11 +66,7 @@ export default function Nav() {
               <a
                 key={l.href}
                 href={l.href}
-                className={`relative rounded-full px-3.5 py-2 text-[15px] font-semibold tracking-[-0.01em] transition-colors duration-500 ${
-                  light
-                    ? "text-ink-2 hover:bg-ink/[.05] hover:text-ink"
-                    : "text-haze-100 hover:bg-white/[.08] hover:text-white"
-                }`}
+                className="relative rounded-full px-3.5 py-2 text-[15px] font-semibold tracking-[-0.01em] text-haze-100 transition-colors duration-300 hover:bg-white/[.08] hover:text-white"
               >
                 <span className="relative z-10">{l.label}</span>
               </a>
@@ -103,7 +74,7 @@ export default function Nav() {
           </div>
 
           <div className="ml-auto flex items-center gap-2.5 xl:ml-0">
-            <LanguageSwitcher tone={tone} />
+            <LanguageSwitcher />
 
             {/* Wrapper rather than `hidden sm:inline-flex` on the button:
                 the button's own `inline-flex` is the same utility family as
@@ -111,7 +82,6 @@ export default function Nav() {
             <span className="hidden sm:block">
               <RequestButton
                 size="md"
-                variant={light ? "ink" : "prism"}
                 className="h-12 px-6 text-[15px] font-semibold"
               >
                 {t.nav.request}
@@ -123,11 +93,7 @@ export default function Nav() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={menuOpen}
-              className={`grid size-12 place-items-center rounded-full border transition xl:hidden ${
-                light
-                  ? "border-ink/12 bg-ink/[.04] text-ink-2 hover:text-ink"
-                  : "border-white/10 bg-white/[.04] text-haze-200 hover:text-white"
-              }`}
+              className="grid size-12 place-items-center rounded-full border border-white/10 bg-white/[.04] text-haze-200 transition hover:text-white xl:hidden"
             >
               {menuOpen ? (
                 <X className="size-5" />

@@ -132,6 +132,8 @@ export type AdminProject = {
   adminNotes: string | null;
   decidedAt: string | null;
   transcript: ChatMessage[];
+  /** The site language the client was browsing in — reply in it. */
+  locale: string | null;
   createdAt: string;
   updatedAt: string;
   events: {

@@ -19,7 +19,7 @@ function Step({
 }) {
   const ref = useRef<HTMLLIElement | null>(null);
   // 0 as the step enters the lower part of the screen, 1 by the time it is
-  // in the middle: the numeral fills with ink as it arrives.
+  // in the middle: the numeral fills with the prism gradient as it arrives.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "start 0.45"] });
   const clip = useScrub(scrollYProgress, [0, 1], ["inset(100% 0 0 0)", "inset(0% 0 0 0)"]);
   const textOpacity = useScrub(scrollYProgress, [0, 1], [0.25, 1]);
@@ -27,22 +27,22 @@ function Step({
   const numeral = String(index + 1).padStart(2, "0");
 
   return (
-    <li ref={ref} className="grid grid-cols-[auto_1fr] gap-6 border-t border-ink/10 py-10 sm:gap-10 sm:py-14">
+    <li ref={ref} className="grid grid-cols-[auto_1fr] gap-6 border-t border-white/10 py-10 sm:gap-10 sm:py-14">
       {/* Outline numeral with a solid copy on top, revealed bottom-up. */}
       <div className="font-heading relative text-[clamp(3.4rem,7.4vw,6.2rem)] font-semibold leading-[0.8] tracking-[-0.06em]">
-        <span className="text-outline-ink">{numeral}</span>
-        <motion.span style={{ clipPath: clip }} className="absolute inset-0 text-ink" aria-hidden>
+        <span className="text-outline">{numeral}</span>
+        <motion.span style={{ clipPath: clip }} className="prism-text absolute inset-0" aria-hidden>
           {numeral}
         </motion.span>
       </div>
       <motion.div style={{ opacity: textOpacity, y: textY }}>
-        <span className="inline-block rounded-full bg-ink/[.06] px-3 py-1 text-[12px] font-medium text-ink-2">
+        <span className="inline-block rounded-full border border-white/12 bg-white/[.05] px-3 py-1 text-[12px] font-medium text-haze-200">
           {meta}
         </span>
-        <h3 className="mt-4 text-[clamp(1.3rem,2.1vw,1.8rem)] font-semibold leading-tight tracking-[-0.03em]">
+        <h3 className="mt-4 text-[clamp(1.3rem,2.1vw,1.8rem)] font-semibold leading-tight tracking-[-0.03em] text-white">
           {title}
         </h3>
-        <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-2">{body}</p>
+        <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-haze-200">{body}</p>
       </motion.div>
     </li>
   );
@@ -58,19 +58,19 @@ export default function Process() {
   const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.6", "end 0.6"] });
 
   return (
-    <section id="process" data-tone="light" className="relative scroll-mt-16 bg-paper text-ink">
+    <section id="process" data-tone="dark" className="relative scroll-mt-16 text-white">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-24 sm:py-36 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <Eyebrow tone="light">{t.process.eyebrow}</Eyebrow>
-          <h2 className="mt-6 text-balance text-[clamp(1.9rem,4vw,3.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+          <Eyebrow>{t.process.eyebrow}</Eyebrow>
+          <h2 className="mt-6 text-balance text-[clamp(1.9rem,4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-white">
             {t.process.title}{" "}
-            <span className="display font-normal tracking-[-0.02em] text-signal">{t.process.accent}</span>
+            <span className="prism-text">{t.process.accent}</span>
           </h2>
-          <p className="mt-6 max-w-md text-[16px] leading-relaxed text-ink-2 sm:text-[17px]">{t.process.lead}</p>
+          <p className="mt-6 max-w-md text-[16px] leading-relaxed text-haze-200 sm:text-[17px]">{t.process.lead}</p>
 
           {/* Overall progress through the four steps. */}
-          <div className="mt-10 hidden h-[3px] w-48 overflow-hidden rounded-full bg-ink/10 lg:block">
-            <motion.div style={{ scaleX: scrollYProgress }} className="h-full origin-left bg-signal" />
+          <div className="mt-10 hidden h-[3px] w-48 overflow-hidden rounded-full bg-white/10 lg:block">
+            <motion.div style={{ scaleX: scrollYProgress }} className="h-full origin-left bg-gradient-to-r from-prism-a to-prism-b" />
           </div>
         </div>
 
