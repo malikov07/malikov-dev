@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+  One small website per design style, for the style picker (homepage ring + order chat).
+  `node render.mjs` screenshots each [data-out] frame (1280×760) to public/styles/<id>.webp.
+
+  Every business here is made up. Two styles are filmed from real pages instead of drawn here:
+  liquid-glass is it-network.uz itself, 3d-immersive is the MELORA sample's 3D dishes
+  (brand/instagram/demos/restoran). See render.mjs.
+-->
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<title>Style samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;padding:40px;display:flex;flex-direction:column;gap:40px;align-items:flex-start;-webkit-font-smoothing:antialiased}
+.f{position:relative;width:1280px;height:760px;overflow:hidden}
+nav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between}
+nav .links{display:flex;gap:34px}
+
+/* ============================== glassmorphism — a travel app ============================== */
+.glass{font-family:"Plus Jakarta Sans";color:#1d2140;background:linear-gradient(135deg,#ffb3e1 0%,#a9c1ff 48%,#8df0d3 100%)}
+.glass .blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.glass .frost{background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.7);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 60px -30px rgba(40,40,120,.45)}
+.glass nav{margin:26px 40px;left:0;right:0;padding:16px 26px;border-radius:22px;font-weight:600;font-size:17px}
+.glass nav b{font-weight:800;font-size:22px}
+.glass .pill{padding:11px 22px;border-radius:999px;background:#1d2140;color:#fff;font-weight:700;font-size:15px}
+
+/* ============================== minimalism — a ceramics studio ============================== */
+.mini{font-family:Inter;background:#fafaf8;color:#161616}
+.mini nav{padding:34px 64px;font-size:15px;color:#555}
+.mini nav b{color:#161616;font-weight:600;letter-spacing:.02em}
+
+/* ============================== neo-brutalism — a coffee bar ============================== */
+.brut{font-family:"Space Grotesk";background:#ffe14d;color:#0b0b0b}
+.brut .box{border:4px solid #0b0b0b;box-shadow:8px 8px 0 #0b0b0b;border-radius:14px}
+.brut nav{margin:24px 36px;padding:14px 22px;background:#fff;font-weight:700;font-size:18px}
+
+/* ============================== dark luxury — a jeweller ============================== */
+.lux{font-family:"Cormorant Garamond";background:radial-gradient(90% 90% at 70% 40%,#1b1712 0%,#0a0908 60%,#050505 100%);color:#efe6d2}
+.lux nav{padding:34px 70px;font-family:Inter;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#b9a678}
+.gold{background:linear-gradient(135deg,#f6e3a8 0%,#c9a24b 40%,#8a6a25 70%,#e8cf87 100%)}
+.goldtext{background:linear-gradient(100deg,#f6e3a8,#c9a24b 55%,#f3dc98);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============================== neumorphism — a smart-home panel ============================== */
+.neu{font-family:Nunito;background:#e3e8ef;color:#5a6478}
+.neu .out{background:#e3e8ef;box-shadow:14px 14px 30px #bec5d0,-14px -14px 30px #ffffff}
+.neu .in{background:#e3e8ef;box-shadow:inset 8px 8px 16px #bec5d0,inset -8px -8px 16px #ffffff}
+
+/* ============================== bento grid — a product page ============================== */
+.bento{font-family:Inter;background:#f2f2f4;color:#111}
+.bento .t{position:absolute;border-radius:28px;overflow:hidden}
+
+/* ============================== aurora gradient — a startup ============================== */
+.aur{font-family:Syne;background:#07060f;color:#fff}
+.aur .a{position:absolute;border-radius:50%}
+
+/* ============================== editorial — a magazine ============================== */
+.ed{font-family:"DM Serif Display";background:#f3efe6;color:#141210}
+.ed .sans{font-family:Inter}
+</style>
+</head>
+<body>
+
+<!-- ================================================================ GLASSMORPHISM -->
+<div class="f glass" data-out="glassmorphism">
+  <div class="blob" style="left:-120px;top:300px;width:520px;height:520px;background:radial-gradient(circle at 35% 35%,#ff7ac6,#ff9bd2 50%,rgba(255,155,210,0) 72%)"></div>
+  <div class="blob" style="right:-80px;top:-120px;width:560px;height:560px;background:radial-gradient(circle at 40% 40%,#6f8dff,#9fb2ff 50%,rgba(159,178,255,0) 72%)"></div>
+  <div class="blob" style="left:620px;top:420px;width:420px;height:420px;background:radial-gradient(circle at 40% 40%,#47e0b5,#8df0d3 50%,rgba(141,240,211,0) 72%)"></div>
+  <nav class="frost"><b>Yo‘lda</b><div class="links"><span>Turlar</span><span>Mehmonxona</span><span>Aviachipta</span></div><span class="pill">Kirish</span></nav>
+  <div style="position:absolute;left:80px;top:190px;width:560px">
+    <div style="font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.6">Bahorgi sayohatlar</div>
+    <div style="font-size:72px;font-weight:800;line-height:1.02;letter-spacing:-.03em;margin-top:16px">Samarqandga<br/>3 kunlik tur</div>
+    <div style="font-size:20px;line-height:1.5;margin-top:20px;opacity:.75;max-width:460px">Poyezd, mehmonxona va gid bitta buyurtmada. Narx oldindan ma’lum.</div>
+    <div style="display:flex;gap:14px;margin-top:34px"><span class="pill" style="padding:18px 34px;font-size:18px">Joy band qilish</span><span class="frost" style="padding:17px 30px;border-radius:999px;font-weight:700;font-size:18px">Batafsil</span></div>
+  </div>
+  <div class="frost" style="position:absolute;left:720px;top:180px;width:440px;padding:28px;border-radius:30px">
+    <div style="height:190px;border-radius:20px;background:linear-gradient(160deg,#3b5bdb 0%,#4dabf7 45%,#ffd8a8 100%);position:relative;overflow:hidden">
+      <div style="position:absolute;left:50%;bottom:0;width:150px;height:110px;margin-left:-75px;background:#1f3a8a;border-radius:75px 75px 0 0"></div>
+      <div style="position:absolute;left:50%;bottom:110px;width:16px;height:40px;margin-left:-8px;background:#1f3a8a;border-radius:8px 8px 0 0"></div>
+      <div style="position:absolute;left:40px;bottom:0;width:36px;height:150px;background:#2b4aa8;border-radius:18px 18px 0 0"></div>
+      <div style="position:absolute;right:40px;bottom:0;width:36px;height:150px;background:#2b4aa8;border-radius:18px 18px 0 0"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px"><div><div style="font-weight:800;font-size:22px">Registon</div><div style="opacity:.6;font-size:15px;margin-top:4px">12–14 aprel · 2 kishi</div></div><div style="font-weight:800;font-size:24px">2 400 000</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:20px">
+      <div class="frost" style="border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:14px">🚆 Poyezd</div>
+      <div class="frost" style="border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:14px">🏨 4★</div>
+      <div class="frost" style="border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:14px">🧭 Gid</div>
+    </div>
+  </div>
+  <div class="frost" style="position:absolute;left:640px;top:560px;padding:16px 22px;border-radius:20px;display:flex;gap:14px;align-items:center;font-weight:700;font-size:16px"><span style="width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center">⭐</span>4,9 · 1 200 ta sharh</div>
+</div>
+
+<!-- ================================================================ MINIMALISM -->
+<div class="f mini" data-out="minimalism">
+  <nav><b>LOY — studio</b><div class="links"><span>Idishlar</span><span>Studiya</span><span>Aloqa</span></div><span>Savat (0)</span></nav>
+  <div style="position:absolute;left:64px;top:220px;width:520px">
+    <div style="font-size:64px;font-weight:300;line-height:1.08;letter-spacing:-.035em">Oddiy narsalar,<br/>yaxshi qilingan.</div>
+    <div style="font-size:18px;line-height:1.6;color:#777;margin-top:28px;max-width:380px">Qo‘lda yasalgan sopol idishlar. Har biri bitta nusxada.</div>
+    <div style="margin-top:44px;font-size:15px;font-weight:500;border-bottom:1.5px solid #161616;display:inline-block;padding-bottom:6px">To‘plamni ko‘rish →</div>
+  </div>
+  <div style="position:absolute;right:0;top:0;width:560px;height:760px;background:#efeee9">
+    <!-- a vase and a bowl, drawn -->
+    <div style="position:absolute;left:170px;top:250px;width:210px;height:300px;background:linear-gradient(90deg,#d9d3c7,#ece7dc 45%,#cfc8ba);border-radius:46% 46% 40% 40%/30% 30% 70% 70%"></div>
+    <div style="position:absolute;left:235px;top:205px;width:80px;height:70px;background:linear-gradient(90deg,#d6cfc2,#e9e3d8 45%,#cbc4b6);border-radius:8px 8px 30px 30px"></div>
+    <div style="position:absolute;left:330px;top:470px;width:170px;height:82px;background:linear-gradient(90deg,#3c3a36,#5a5650 45%,#34322e);border-radius:0 0 85px 85px"></div>
+    <div style="position:absolute;left:120px;top:548px;width:420px;height:2px;background:#dcd9d1"></div>
+    <div style="position:absolute;left:64px;bottom:48px;font-size:13px;color:#999;letter-spacing:.04em">Vaza «Tong» — 380 000 so‘m</div>
+  </div>
+</div>
+
+<!-- ================================================================ NEO-BRUTALISM -->
+<div class="f brut" data-out="neo-brutalism">
+  <nav class="box"><span style="font-family:'Archivo Black';font-size:26px">KOFE BOM!</span><div class="links"><span>MENYU</span><span>FILIALLAR</span><span>KARTA</span></div><span class="box" style="background:#ff5fa2;padding:8px 18px;box-shadow:4px 4px 0 #0b0b0b;border-width:3px">BUYURTMA</span></nav>
+  <div style="position:absolute;left:56px;top:170px;width:640px">
+    <div style="font-family:'Archivo Black';font-size:104px;line-height:.92;letter-spacing:-.02em">UYG‘ON.<br/><span style="background:#0b0b0b;color:#ffe14d;padding:0 14px">KOFE</span> ICH.<br/>ISHLA.</div>
+    <div style="font-size:22px;font-weight:500;margin-top:26px;max-width:470px">Har kuni 7:00 dan. Ikkinchi stakan — yarim narxda.</div>
+    <div style="display:flex;gap:18px;margin-top:30px">
+      <span class="box" style="background:#4d7cff;color:#fff;padding:18px 30px;font-weight:700;font-size:20px">MENYUNI OCHISH →</span>
+      <span class="box" style="background:#fff;padding:18px 26px;font-weight:700;font-size:20px">XARITA</span>
+    </div>
+  </div>
+  <div class="box" style="position:absolute;left:770px;top:150px;width:420px;height:470px;background:#ff5fa2;transform:rotate(3deg)">
+    <!-- a cup -->
+    <div style="position:absolute;left:105px;top:120px;width:200px;height:230px;background:#fff;border:4px solid #0b0b0b;border-radius:0 0 40px 40px"></div>
+    <div style="position:absolute;left:290px;top:170px;width:70px;height:100px;border:14px solid #0b0b0b;border-left:none;border-radius:0 50px 50px 0"></div>
+    <div style="position:absolute;left:95px;top:100px;width:220px;height:34px;background:#0b0b0b;border-radius:8px"></div>
+    <div style="position:absolute;left:150px;top:200px;font-family:'Archivo Black';font-size:44px">☕</div>
+    <div style="position:absolute;left:36px;bottom:34px;font-family:'Archivo Black';font-size:34px;color:#0b0b0b">LATTE · 24 000</div>
+  </div>
+  <div class="box" style="position:absolute;left:1080px;top:118px;background:#7cffb2;padding:14px 22px;font-family:'Archivo Black';font-size:24px;transform:rotate(10deg)">YANGI!</div>
+</div>
+
+<!-- ================================================================ DARK LUXURY -->
+<div class="f lux" data-out="dark-luxury">
+  <nav><span>Kolleksiya</span><span style="font-family:'Cormorant Garamond';font-size:30px;letter-spacing:.42em;color:#e9d9a8;text-transform:uppercase">Aurum</span><span>Butik</span></nav>
+  <div style="position:absolute;left:70px;right:70px;top:96px;height:1px;background:linear-gradient(90deg,transparent,#6d5a2e,transparent)"></div>
+  <div style="position:absolute;left:96px;top:230px;width:560px">
+    <div style="font-family:Inter;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:#a8956a">Yangi kolleksiya · 2026</div>
+    <div style="font-size:84px;line-height:1;margin-top:22px;font-weight:500">Vaqt —<br/><i class="goldtext">eng qimmat</i><br/>bezak.</div>
+    <div style="font-family:Inter;font-size:16px;line-height:1.7;color:#9c9282;margin-top:26px;max-width:400px">Qo‘lda ishlangan oltin uzuklar. Har biri o‘z sertifikati bilan.</div>
+    <div style="display:inline-block;margin-top:36px;padding:16px 38px;border:1px solid #c9a24b;color:#e9d9a8;font-family:Inter;font-size:12px;letter-spacing:.32em;text-transform:uppercase">Butikka yozilish</div>
+  </div>
+  <!-- a ring -->
+  <div style="position:absolute;left:780px;top:220px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.22),transparent 65%)"></div>
+  <div class="gold" style="position:absolute;left:820px;top:290px;width:280px;height:280px;border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 104px,#000 106px,#000 138px,transparent 140px);mask:radial-gradient(circle,transparent 104px,#000 106px,#000 138px,transparent 140px);box-shadow:0 0 80px rgba(201,162,75,.4)"></div>
+  <div style="position:absolute;left:928px;top:236px;width:64px;height:64px;transform:rotate(45deg);background:linear-gradient(135deg,#ffffff,#cfe8ff 40%,#8fb6e6 70%,#ffffff);box-shadow:0 0 40px rgba(220,235,255,.7)"></div>
+  <div style="position:absolute;left:880px;top:610px;font-family:Inter;font-size:12px;letter-spacing:.3em;color:#8d7d58;text-transform:uppercase">«Lola» · 18K oltin</div>
+</div>
+
+<!-- ================================================================ NEUMORPHISM -->
+<div class="f neu" data-out="neumorphism">
+  <nav style="padding:36px 60px;font-weight:800;font-size:22px;color:#4a5468"><span>Uyim</span><div class="links" style="font-size:16px;font-weight:700;color:#8a93a6"><span>Xonalar</span><span>Energiya</span><span>Sozlamalar</span></div><span class="out" style="width:52px;height:52px;border-radius:50%;display:grid;place-items:center">👤</span></nav>
+  <div style="position:absolute;left:60px;top:140px;font-weight:800;font-size:46px;color:#3e475a">Xayrli kech, Aziz</div>
+  <div style="position:absolute;left:60px;top:200px;font-weight:600;font-size:18px">Mehmonxona · 4 ta qurilma yoqilgan</div>
+  <!-- thermostat knob -->
+  <div class="out" style="position:absolute;left:80px;top:280px;width:360px;height:360px;border-radius:50%">
+    <div class="in" style="position:absolute;left:40px;top:40px;width:280px;height:280px;border-radius:50%"></div>
+    <div class="out" style="position:absolute;left:80px;top:80px;width:200px;height:200px;border-radius:50%;display:grid;place-items:center;text-align:center">
+      <div><div style="font-weight:800;font-size:64px;color:#3e475a;line-height:1">22°</div><div style="font-weight:700;font-size:14px;margin-top:6px">Isitish</div></div>
+    </div>
+    <div style="position:absolute;left:300px;top:150px;width:14px;height:14px;border-radius:50%;background:#ff8a5c;box-shadow:0 0 12px #ff8a5c"></div>
+  </div>
+  <!-- tiles -->
+  <div style="position:absolute;left:540px;top:280px;display:grid;grid-template-columns:repeat(3,190px);gap:34px">
+    <div class="out" style="height:170px;border-radius:30px;padding:24px"><div style="font-size:30px">💡</div><div style="font-weight:800;font-size:19px;color:#3e475a;margin-top:12px">Chiroq</div><div class="in" style="width:70px;height:34px;border-radius:17px;margin-top:14px;position:relative"><span style="position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#6c8cff;box-shadow:0 0 10px #6c8cff"></span></div></div>
+    <div class="out" style="height:170px;border-radius:30px;padding:24px"><div style="font-size:30px">❄️</div><div style="font-weight:800;font-size:19px;color:#3e475a;margin-top:12px">Konditsioner</div><div class="in" style="width:70px;height:34px;border-radius:17px;margin-top:14px;position:relative"><span class="out" style="position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%"></span></div></div>
+    <div class="out" style="height:170px;border-radius:30px;padding:24px"><div style="font-size:30px">🔒</div><div style="font-weight:800;font-size:19px;color:#3e475a;margin-top:12px">Eshik</div><div style="font-weight:700;font-size:14px;margin-top:18px;color:#4fbf8f">Qulflangan</div></div>
+    <div class="in" style="grid-column:span 3;height:130px;border-radius:30px;padding:26px 30px;display:flex;align-items:end;gap:18px">
+      <div style="font-weight:800;font-size:16px;color:#3e475a;align-self:start;width:130px">Bugungi<br/>sarf: 6,4 kVt</div>
+      <div style="display:flex;align-items:end;gap:14px;height:80px">
+        <span class="out" style="width:28px;height:40%;border-radius:10px"></span><span class="out" style="width:28px;height:65%;border-radius:10px"></span><span class="out" style="width:28px;height:50%;border-radius:10px"></span><span class="out" style="width:28px;height:85%;border-radius:10px;background:#d6def0"></span><span class="out" style="width:28px;height:60%;border-radius:10px"></span><span class="out" style="width:28px;height:35%;border-radius:10px"></span><span class="out" style="width:28px;height:70%;border-radius:10px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ BENTO GRID -->
+<div class="f bento" data-out="bento-grid">
+  <div class="t" style="left:32px;top:32px;width:600px;height:420px;background:#111;color:#fff;padding:44px">
+    <div style="font-size:15px;font-weight:600;color:#8d8d93">Pulse Buds 2</div>
+    <div style="font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-top:14px">Shovqin yo‘q.<br/>Faqat musiqa.</div>
+    <div style="position:absolute;right:40px;bottom:30px;width:230px;height:230px">
+      <div style="position:absolute;left:20px;top:30px;width:110px;height:150px;border-radius:55px 55px 40px 40px;background:linear-gradient(140deg,#fafafa,#cfcfd4);transform:rotate(-14deg)"></div>
+      <div style="position:absolute;left:110px;top:60px;width:110px;height:150px;border-radius:55px 55px 40px 40px;background:linear-gradient(140deg,#f2f2f4,#bdbdc4);transform:rotate(12deg)"></div>
+    </div>
+    <div style="position:absolute;left:44px;bottom:40px;display:inline-block;padding:14px 26px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:16px">Sotib olish — 890 000</div>
+  </div>
+  <div class="t" style="left:656px;top:32px;width:290px;height:200px;background:#fff;padding:30px"><div style="font-size:15px;font-weight:600;color:#8d8d93">Batareya</div><div style="font-size:74px;font-weight:800;letter-spacing:-.05em;margin-top:6px">36 <span style="font-size:30px">soat</span></div></div>
+  <div class="t" style="left:970px;top:32px;width:278px;height:200px;background:linear-gradient(140deg,#ff6a3d,#ff3d77);color:#fff;padding:30px"><div style="font-size:15px;font-weight:600;opacity:.8">Shovqin bostirish</div><div style="font-size:44px;font-weight:800;letter-spacing:-.04em;margin-top:12px">−42 dB</div></div>
+  <div class="t" style="left:656px;top:256px;width:592px;height:196px;background:#fff;padding:30px;display:flex;gap:30px;align-items:center">
+    <div style="width:136px;height:136px;border-radius:50%;background:conic-gradient(#111 0 78%,#e6e6ea 0);display:grid;place-items:center"><div style="width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:28px">78%</div></div>
+    <div><div style="font-size:15px;font-weight:600;color:#8d8d93">Ilovada</div><div style="font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px">Ovozni o‘zingizga<br/>moslang</div></div>
+  </div>
+  <div class="t" style="left:32px;top:476px;width:290px;height:252px;background:#dfe7ff;padding:30px"><div style="font-size:52px">💧</div><div style="font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:22px">Suvdan<br/>qo‘rqmaydi</div></div>
+  <div class="t" style="left:346px;top:476px;width:600px;height:252px;background:#fff;padding:30px">
+    <div style="font-size:15px;font-weight:600;color:#8d8d93">Mijozlar baholari</div>
+    <div style="display:flex;align-items:end;gap:14px;height:150px;margin-top:20px">
+      <span style="flex:1;height:30%;background:#ececf0;border-radius:10px"></span><span style="flex:1;height:45%;background:#ececf0;border-radius:10px"></span><span style="flex:1;height:38%;background:#ececf0;border-radius:10px"></span><span style="flex:1;height:70%;background:#ececf0;border-radius:10px"></span><span style="flex:1;height:62%;background:#ececf0;border-radius:10px"></span><span style="flex:1;height:100%;background:#111;border-radius:10px"></span>
+    </div>
+  </div>
+  <div class="t" style="left:970px;top:476px;width:278px;height:252px;background:#111;color:#fff;padding:30px"><div style="font-size:15px;font-weight:600;color:#8d8d93">Ulanish</div><div style="font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:12px;line-height:1.1">Bitta<br/>bosishda</div><div style="position:absolute;right:30px;bottom:28px;width:58px;height:58px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:26px">→</div></div>
+</div>
+
+<!-- ================================================================ AURORA GRADIENT -->
+<div class="f aur" data-out="aurora-gradient">
+  <div class="a" style="left:-200px;top:260px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(255,64,129,.9),rgba(255,64,129,0));filter:blur(40px)"></div>
+  <div class="a" style="left:380px;top:-220px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(124,77,255,.95),rgba(124,77,255,0));filter:blur(40px)"></div>
+  <div class="a" style="left:760px;top:320px;width:800px;height:640px;background:radial-gradient(closest-side,rgba(255,171,64,.85),rgba(255,171,64,0));filter:blur(50px)"></div>
+  <div class="a" style="left:180px;top:-60px;width:520px;height:420px;background:radial-gradient(closest-side,rgba(64,196,255,.6),rgba(64,196,255,0));filter:blur(40px)"></div>
+  <nav style="padding:30px 56px;font-family:Inter;font-weight:500;font-size:16px;color:rgba(255,255,255,.85)"><span style="font-family:Syne;font-weight:800;font-size:26px;color:#fff">hisob.ai</span><div class="links"><span>Imkoniyatlar</span><span>Narxlar</span><span>Mijozlar</span></div><span style="padding:11px 22px;border-radius:999px;background:#fff;color:#111;font-weight:600">Bepul boshlash</span></nav>
+  <div style="position:absolute;left:0;right:0;top:150px;text-align:center">
+    <div style="display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-family:Inter;font-size:14px;font-weight:500">✦ Yangi: hisob-fakturalar bir bosishda</div>
+    <div style="font-weight:800;font-size:92px;line-height:.98;letter-spacing:-.04em;margin-top:24px">Buxgalteriya<br/>o‘zi yuritiladi.</div>
+    <div style="font-family:Inter;font-size:20px;color:rgba(255,255,255,.8);margin-top:22px">Kichik biznes uchun hisob-kitob — chek, soliq va hisobot bitta joyda.</div>
+  </div>
+  <div style="position:absolute;left:240px;top:560px;width:800px;height:260px;border-radius:22px 22px 0 0;background:rgba(10,10,20,.72);border:1px solid rgba(255,255,255,.18);padding:26px 30px;font-family:Inter">
+    <div style="display:flex;gap:14px">
+      <div style="flex:1;border-radius:14px;background:rgba(255,255,255,.06);padding:18px"><div style="font-size:13px;color:#aaa">Tushum</div><div style="font-size:30px;font-weight:700;margin-top:6px">48,2 mln</div></div>
+      <div style="flex:1;border-radius:14px;background:rgba(255,255,255,.06);padding:18px"><div style="font-size:13px;color:#aaa">Xarajat</div><div style="font-size:30px;font-weight:700;margin-top:6px">21,7 mln</div></div>
+      <div style="flex:1;border-radius:14px;background:linear-gradient(120deg,#ff4081,#7c4dff);padding:18px"><div style="font-size:13px;opacity:.85">Foyda</div><div style="font-size:30px;font-weight:700;margin-top:6px">+26,5 mln</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ EDITORIAL -->
+<div class="f ed" data-out="editorial">
+  <div class="sans" style="position:absolute;left:56px;right:56px;top:26px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#6b655b"><span>№ 14 · Bahor 2026</span><span>Madaniyat · Shahar · Taom</span><span>Obuna</span></div>
+  <div style="position:absolute;left:56px;right:56px;top:52px;border-top:2px solid #141210;border-bottom:1px solid #141210;height:118px;display:flex;align-items:center;justify-content:center"><span style="font-size:110px;letter-spacing:-.02em;line-height:1">Ko‘cha</span></div>
+  <div style="position:absolute;left:56px;top:200px;width:640px">
+    <div class="sans" style="font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#b3412a">Bosh mavzu</div>
+    <div style="font-size:68px;line-height:1.02;margin-top:14px">Eski shahar <i>qanday</i><br/>yangi nafas oldi</div>
+    <div class="sans" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;font-size:14.5px;line-height:1.65;color:#3b3731">
+      <p><span style="float:left;font-family:'DM Serif Display';font-size:64px;line-height:.8;margin:6px 10px 0 0;color:#141210">B</span>ir paytlar unutilgan hovlilar bugun kafe, ustaxona va galereyaga aylandi. Biz ularning egalari bilan suhbatlashdik.</p>
+      <p>Ko‘chalar qayta tiklandi, lekin ruhi o‘zgarmadi. Bu sonda — sakkizta hikoya va bitta xarita.</p>
+    </div>
+  </div>
+  <div style="position:absolute;left:740px;top:200px;width:484px;height:420px;background:#c9b48f;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,#e9c98f 0%,#d79a5e 55%,#7a4a2a 100%)"></div>
+    <div style="position:absolute;left:60px;bottom:0;width:150px;height:260px;background:#3b2414;border-radius:75px 75px 0 0"></div>
+    <div style="position:absolute;left:250px;bottom:0;width:180px;height:200px;background:#4a2d18"></div>
+    <div style="position:absolute;left:290px;bottom:200px;width:100px;height:60px;background:#4a2d18;border-radius:50px 50px 0 0"></div>
+    <div style="position:absolute;left:330px;bottom:60px;width:40px;height:80px;background:#e9c98f;border-radius:20px 20px 0 0;opacity:.8"></div>
+  </div>
+  <div class="sans" style="position:absolute;left:740px;top:632px;font-size:12px;color:#6b655b;letter-spacing:.04em">Surat: hovli eshigi, kechki payt</div>
+  <div style="position:absolute;left:56px;right:56px;bottom:40px;border-top:1px solid #141210;padding-top:14px;display:flex;justify-content:space-between" class="sans"><span style="font-size:13px;font-weight:600">O‘qish — 12 daqiqa</span><span style="font-size:13px;color:#6b655b">Keyingi: «Non va tandir» →</span></div>
+</div>
+
+</body>
+</html>

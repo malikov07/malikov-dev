@@ -1,13 +1,14 @@
-"use client";
-
 import type { DesignStyle } from "@/lib/catalog";
 
 /**
- * A miniature "website" rendered entirely from the style's own tokens — a
- * page background, a floating card, a heading bar, two text bars and a button.
+ * A real picture of a small website in the style, so the client chooses by
+ * looking at something that reads as an actual site, not a recoloured mock.
  *
- * Doing it in CSS rather than with screenshots means the previews stay crisp
- * at any size, weigh nothing, and can't go stale when a style is retuned.
+ * The images live in /public/styles/<id>.webp and are made by
+ * brand/style-samples (`node render.mjs`): eight are drawn there as made-up
+ * businesses, Liquid Glass is this site's own homepage and 3D is the MELORA
+ * sample's dishes. Plain <img>, as in Frames.tsx: the files are already sized
+ * WebP, and in the turning ring the browser should pick the resolution.
  */
 export default function StylePreview({
   style,
@@ -16,61 +17,22 @@ export default function StylePreview({
   style: DesignStyle;
   className?: string;
 }) {
-  const p = style.preview;
-
   return (
     <div
       className={`relative w-full overflow-hidden ${className}`}
-      style={{ background: p.bg }}
+      style={{ background: style.preview.bg }}
       aria-hidden
     >
-      {/* Browser chrome dots, to read instantly as "a website". */}
-      <div className="absolute left-2 top-2 flex gap-1">
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="size-[3px] rounded-full"
-            style={{ background: p.text, opacity: 0.65 }}
-          />
-        ))}
-      </div>
-
-      <div className="flex h-full items-center justify-center p-3 pt-5">
-        <div
-          className="w-full max-w-[132px] p-2.5"
-          style={{
-            background: p.card,
-            border: p.border,
-            boxShadow: p.shadow,
-            borderRadius: p.radius,
-            backdropFilter: p.blur,
-            WebkitBackdropFilter: p.blur,
-          }}
-        >
-          {/* Headline */}
-          <div
-            className="mb-1.5 h-[5px] w-[68%] rounded-full"
-            style={{ background: p.accent }}
-          />
-          {/* Body copy */}
-          <div
-            className="mb-1 h-[3px] w-full rounded-full"
-            style={{ background: p.text }}
-          />
-          <div
-            className="mb-2.5 h-[3px] w-[74%] rounded-full"
-            style={{ background: p.text }}
-          />
-          {/* Button */}
-          <div
-            className="h-[9px] w-[46%]"
-            style={{
-              background: p.accent,
-              borderRadius: Math.max(2, p.radius / 2),
-            }}
-          />
-        </div>
-      </div>
+      <img
+        src={`/styles/${style.id}.webp`}
+        alt=""
+        width={880}
+        height={523}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="absolute inset-0 size-full object-cover object-top"
+      />
     </div>
   );
 }

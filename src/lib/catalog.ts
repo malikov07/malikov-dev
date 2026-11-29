@@ -59,10 +59,9 @@ export const KIND_BY_ID = Object.fromEntries(
 ) as Record<ProjectKind, KindDef>;
 
 /**
- * Ten visual directions the client can choose from. `preview` drives a live
- * CSS mock inside the chat — no image assets, so it stays instant and sharp
- * at any size. Each preview is a pair of layered gradients plus the surface
- * treatment that defines the style.
+ * Ten visual directions the client can choose from. Each one is shown as a
+ * real picture, /public/styles/<id>.webp (see StylePreview). `preview` keeps
+ * the style's colour tokens; its `bg` paints the tile while the picture loads.
  */
 export type DesignStyle = {
   id: string;
